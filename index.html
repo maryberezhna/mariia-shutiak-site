@@ -6,9 +6,12 @@
 <title>Mariia Shutiak — HubSpot Consultant &amp; Developer</title>
 <meta name="description" content="HubSpot consultant and developer since 2017: CRM setup, HubSpot CMS development, workflows, integrations and portal audits. 15 portals across 9 countries.">
 <meta property="og:title" content="Mariia Shutiak — HubSpot Consultant &amp; Developer">
-<meta property="og:description" content="HubSpot, done quietly well. CRM, CMS, workflows and integrations that work as one system.">
+<meta property="og:description" content="HubSpot, done quietly well. CRM, website and automation that work as one system.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="mariia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,80 +36,166 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {"@type": "Question", "name": "How do we work together?", "acceptedAnswer": {"@type": "Answer", "text": "Through Upwork: a 30 or 60 minute consultation first, then hourly or a fixed scope. Contracts, payments and reviews stay on the platform."}},
         {"@type": "Question", "name": "Which HubSpot hubs do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Sales Hub, Marketing Hub, Service Hub, Content Hub and Operations Hub, on any tier. Most projects touch the CRM, the website and automation together."}},
         {"@type": "Question", "name": "Can you migrate a WordPress site to HubSpot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I have moved sites from WordPress to HubSpot CMS, including custom themes and HubL modules, so the site and the CRM live in one place."}},
         {"@type": "Question", "name": "Do you audit existing HubSpot portals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I review properties, workflows, lists, pipelines and reports and hand over a prioritized fix list, so the fixes can be done in-house, with me, or with anyone else."}},
-        {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Book a consultation or send me a message on Upwork with what is not working in your HubSpot. I reply with a short plan and what it would take."}}
+        {"@type": "Question", "name": "Will you sign an NDA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most of my client work is under NDA, and I am happy to sign one before we look at your portal."}}
       ]
     }
   ]
 }
 </script>
 <style>
-:root{--ink:#18202E;--muted:#556074;--line:#E4E7EE;--bg:#FFFFFF;--soft:#F4F6FA;--accent:#0F766E;--accent-soft:#E3F2F0}
-*{box-sizing:border-box;margin:0}
+:root{
+  --paper-0:#fff;--paper-1:#faf9f6;--paper-2:#f5f3ee;--sand-200:#efe9df;
+  --clay:#b9906a;--violet:#8b5cf6;--mauve:#c47ba0;--orange:#ed9a5f;
+  --grad:linear-gradient(100deg,var(--violet),var(--mauve),var(--orange));
+  --ink-900:#1f1d1a;--ink-700:#3d3a37;--ink-500:#6f6a63;
+  --line-200:#e4dfd7;--line-300:#d6d0c6;
+  --display:'Hanken Grotesk','Jost',Arial,sans-serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --max:1200px;--gutter:40px;--pad:128px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+body{font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink-700);background:var(--paper-0);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:700;text-decoration:none;letter-spacing:-.2px}
-nav a{text-decoration:none;color:var(--muted);margin-left:22px;font-size:15px}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;white-space:nowrap}
-.btn-main{background:var(--accent);color:#fff}
-.btn-main:hover{background:#0B5E58}
-.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink)}
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+h1,h2,h3{font-family:var(--display);color:var(--ink-900);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h2 em,h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.micro{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.kicker{color:var(--violet);display:block;margin-bottom:16px}
+.btn{font-family:var(--body);font-size:14px;letter-spacing:.18em;text-transform:uppercase;display:inline-block;padding:16px 30px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background-color .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:var(--ink-900);border-color:var(--ink-900);color:#fff}
+.btn-dark:hover{background:var(--violet);border-color:var(--violet)}
+.btn-outline{background:#fff;border-color:var(--line-300);color:var(--ink-900)}
+.btn-outline:hover{background:#f5f1fe;border-color:var(--violet);color:var(--violet)}
+.btn-light{background:#fff;border-color:#fff;color:var(--ink-900)}
+.btn-light:hover{color:var(--violet)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-200)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.mark{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;color:var(--ink-900);letter-spacing:-.01em}
+.mark span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a.link{text-decoration:none;color:var(--ink-500);font-size:16px;transition:color .3s var(--ease)}
+.nav a.link:hover{color:var(--violet)}
+.nav .btn{padding:12px 22px}
+
+/* hero */
+.hero{padding:96px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
 .hero .wrap>*{min-width:0}
-.eyebrow{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:14px}
-h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-1.2px;margin-bottom:20px}
-.lead{font-size:20px;color:var(--muted);max-width:560px;margin-bottom:30px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.portrait{justify-self:center;width:280px;height:280px;border-radius:50%;background:var(--accent-soft) url(mariia.png) no-repeat;background-size:496px auto;background-position:-128px -148px;box-shadow:0 0 0 8px #fff,0 0 0 10px var(--accent-soft)}
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
-.facts ul{list-style:none;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.facts b{display:block;font-size:26px;letter-spacing:-.5px}
-.facts span{color:var(--muted);font-size:15px}
-section{padding:72px 0}
-h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.8px;line-height:1.15;margin-bottom:14px}
-.sub{color:var(--muted);max-width:640px;margin-bottom:36px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{border:1px solid var(--line);border-radius:18px;padding:24px}
-.card h3{font-size:18px;margin-bottom:8px;letter-spacing:-.2px}
-.card p{color:var(--muted);font-size:16px}
-.work{background:var(--soft)}
-.work .card{background:#fff}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;margin-bottom:12px}
-blockquote{font-size:clamp(22px,2.6vw,28px);line-height:1.4;letter-spacing:-.3px;max-width:820px}
-cite{display:block;margin-top:16px;color:var(--muted);font-style:normal;font-size:16px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.about ul{padding-left:20px;color:var(--muted)}
-.about li{margin-bottom:8px}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none}
+.hero h1{font-size:clamp(46px,5.4vw,80px);margin-bottom:28px}
+.lead{font-size:21px;max-width:580px;margin-bottom:36px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.reassure{margin-top:18px;font-size:15px;color:var(--ink-500)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line-200)}
+.trust div{font-size:15px;color:var(--ink-500)}
+.trust b{font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink-900);display:block;letter-spacing:-.01em}
+.photo{justify-self:center;position:relative;width:min(420px,100%);aspect-ratio:1}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:var(--grad);opacity:.9}
+.photo div{position:absolute;inset:0;border-radius:50%;border:8px solid #fff;background:var(--sand-200) url(mariia.png) no-repeat;background-size:176% auto;background-position:47% 22%}
+
+/* bands */
+section{padding:var(--pad) 0}
+.band{background:var(--paper-1)}
+.head{max-width:720px;margin-bottom:72px}
+.head h2{font-size:clamp(38px,4.2vw,60px);margin-bottom:22px}
+.head p{font-size:19px}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.pains div{border-top:1px solid var(--line-300);padding-top:24px}
+.pains h3{font-size:24px;margin-bottom:12px}
+.pains p{font-size:17px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 64px}
+.svc div{border-top:1px solid var(--line-300);padding-top:24px}
+.svc h3{font-size:26px;font-weight:700;margin-bottom:12px}
+.svc p{font-size:17px}
+.svc .num{color:var(--clay);display:block;margin-bottom:14px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:#fff;border:1px solid var(--line-200);border-radius:24px;padding:36px 32px}
+.step .micro{color:var(--clay)}
+.step h3{font-size:26px;margin:14px 0 10px}
+.step p{font-size:17px}
+
+/* work */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case{border:1px solid var(--line-200);border-radius:24px;padding:32px;background:#fff;transition:border-color .3s var(--ease)}
+.case:hover{border-color:var(--violet)}
+.case .micro{color:var(--violet)}
+.case h3{font-size:23px;margin:14px 0 10px}
+.case p{font-size:16px}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;align-items:stretch}
+.review{background:#fff;border:1px solid var(--line-200);border-radius:24px;padding:36px 32px;box-shadow:0 18px 40px -28px rgba(40,32,24,.35);display:flex;flex-direction:column}
+.review .stars{color:var(--orange);letter-spacing:3px;font-size:16px;margin-bottom:16px}
+.review blockquote{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.45;color:var(--ink-900);letter-spacing:-.01em;flex:1}
+.review.big blockquote{font-size:24px}
+.review cite{display:block;margin-top:22px;font-style:normal;font-size:15px;color:var(--ink-500)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about h2{font-size:clamp(38px,4.2vw,60px);margin-bottom:22px}
+.facts{list-style:none;padding:0}
+.facts li{border-top:1px solid var(--line-300);padding:18px 0;display:flex;justify-content:space-between;gap:24px;font-size:17px}
+.facts li:last-child{border-bottom:1px solid var(--line-300)}
+.facts span{color:var(--ink-500);text-align:right}
+
+/* faq */
+.faq{max-width:860px}
+details{border-top:1px solid var(--line-300);padding:24px 0}
+details:last-of-type{border-bottom:1px solid var(--line-300)}
+summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink-900);display:flex;justify-content:space-between;gap:24px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:10px;max-width:760px}
-.contact{background:var(--ink);color:#fff;text-align:center}
-.contact .sub{color:#B8C0CE;margin:0 auto 30px}
-.contact .btn-ghost{color:#fff;border-color:#4A5568}
-.contact .btn-ghost:hover{border-color:#fff}
-.contact .ctas{justify-content:center}
-footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  .portrait{order:-1;width:200px;height:200px;background-size:354px auto;background-position:-91px -106px}
-  .hero{padding:40px 0}
-  .facts ul{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:1fr}
-  .about{grid-template-columns:1fr}
-  nav a:not(:last-child){display:none}
-  section{padding:56px 0}
+summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--violet);border-bottom:2px solid var(--violet);transform:rotate(45deg);margin-top:6px;flex:none;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(225deg);margin-top:12px}
+details p{margin-top:12px;font-size:17px;max-width:720px}
+
+/* final cta */
+.final{background:var(--ink-900);color:#cfc9c0;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.final h2{color:#fff;font-size:clamp(38px,4.6vw,64px);margin-bottom:20px}
+.final p{font-size:19px;max-width:560px;margin:0 auto 36px}
+.final .ctas{justify-content:center}
+.final .btn-outline{background:transparent;color:#fff;border-color:#5a554f}
+.final .btn-outline:hover{border-color:#fff;color:#fff;background:transparent}
+.final .reassure{color:#9c958b}
+footer{padding:28px 0;font-size:14px;color:var(--ink-500)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* mobile sticky cta */
+.sticky{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  :root{--gutter:22px;--pad:80px}
+  .hero{padding:48px 0 64px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .photo{order:-1;width:240px}
+  .pains,.svc,.steps,.cases,.reviews,.about{grid-template-columns:1fr}
+  .svc{gap:40px}
+  .about{gap:40px}
+  .head{margin-bottom:48px}
+  .nav a.link{display:none}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line-200);backdrop-filter:blur(10px)}
+  .sticky .btn{flex:1;text-align:center}
+  footer{padding-bottom:96px}
 }
 </style>
 </head>
@@ -114,12 +203,12 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Mariia Shutiak</a>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+    <a class="mark" href="#">Mariia <span>Shutiak</span></a>
+    <nav class="nav">
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#work">Work</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a class="btn btn-dark" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a>
     </nav>
   </div>
 </header>
@@ -128,104 +217,155 @@ footer{padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">HubSpot consultant &amp; developer</p>
-      <h1>HubSpot, done quietly well.</h1>
-      <p class="lead">I'm Mariia. I've been building in HubSpot since 2017. If your portal feels like a pile of features nobody fully trusts, I set it up so your CRM, website and automation work as one system.</p>
+      <span class="kicker micro">HubSpot consultant &amp; developer</span>
+      <h1>HubSpot, done <em>quietly well.</em></h1>
+      <p class="lead">I'm Mariia. If your HubSpot feels like a pile of features nobody fully trusts, I set it up so your CRM, website and automation work as one system.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a consultation</a>
-        <a class="btn btn-ghost" href="#work">See my work</a>
+        <a class="btn btn-dark" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min consultation</a>
+        <a class="btn btn-outline" href="#work">See my work</a>
+      </div>
+      <p class="reassure">Booked through Upwork. You leave the call knowing what to fix first.</p>
+      <div class="trust">
+        <div><b>Since 2017</b>in HubSpot</div>
+        <div><b>15 portals</b>in 9 countries</div>
+        <div><b>100%</b>Job Success</div>
+        <div><b>Top 10%</b>on Upwork</div>
       </div>
     </div>
-    <div class="portrait" role="img" aria-label="Mariia Shutiak"></div>
+    <div class="photo"><div role="img" aria-label="Mariia Shutiak, HubSpot consultant"></div></div>
   </div>
 </section>
 
-<div class="facts">
+<section class="band">
   <div class="wrap">
-    <ul>
-      <li><b>Since 2017</b><span>building in HubSpot</span></li>
-      <li><b>15 portals</b><span>across 9 countries</span></li>
-      <li><b>Top 10%</b><span>on Upwork, 100% Job Success</span></li>
-      <li><b>Lead Architect</b><span>HubSpot at DataArt</span></li>
-    </ul>
+    <div class="head rv">
+      <span class="kicker micro">Sounds familiar?</span>
+      <h2>Your HubSpot works. <em>Nobody trusts it.</em></h2>
+    </div>
+    <div class="pains">
+      <div class="rv"><h3>Reports nobody believes</h3><p>Properties were added for years, sources don't match, and every dashboard starts a debate instead of a decision.</p></div>
+      <div class="rv"><h3>Workflows nobody remembers</h3><p>Automations overlap, some misfire, and nobody wants to switch anything off in case it breaks something else.</p></div>
+      <div class="rv"><h3>A website on its own island</h3><p>Forms, pages and the CRM live apart, so leads arrive without context and sales starts from zero.</p></div>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="services">
   <div class="wrap">
-    <h2>What you can hire me for</h2>
-    <p class="sub">One person who understands the CRM, the website and the automation behind them, and how they connect.</p>
-    <div class="grid">
-      <div class="card"><h3>HubSpot CRM setup</h3><p>Data model, properties, lifecycle stages, deal pipelines and reporting in Sales Hub and Marketing Hub.</p></div>
-      <div class="card"><h3>HubSpot CMS development</h3><p>Custom themes, HubL modules, landing pages and website relaunches in Content Hub.</p></div>
-      <div class="card"><h3>Migration to HubSpot</h3><p>Moving websites from WordPress to HubSpot CMS, so the site and the CRM live in one place.</p></div>
-      <div class="card"><h3>Workflows and automation</h3><p>Lead routing, deduplication, marketing and sales processes that fire on the right triggers.</p></div>
-      <div class="card"><h3>API integrations</h3><p>Custom integrations and webhooks between HubSpot and the systems you already use.</p></div>
-      <div class="card"><h3>Portal audit and cleanup</h3><p>A clear review of what works, what is broken or duplicated, and a prioritized fix list.</p></div>
+    <div class="head rv">
+      <span class="kicker micro">What you can hire me for</span>
+      <h2>One person for the <em>whole system</em></h2>
+      <p>The CRM, the website and the automation behind them, and how they connect.</p>
+    </div>
+    <div class="svc">
+      <div class="rv"><span class="num micro">01</span><h3>CRM setup</h3><p>Data model, properties, lifecycle stages, deal pipelines and reporting in Sales Hub and Marketing Hub.</p></div>
+      <div class="rv"><span class="num micro">02</span><h3>HubSpot CMS</h3><p>Custom themes, HubL modules, landing pages and website relaunches in Content Hub.</p></div>
+      <div class="rv"><span class="num micro">03</span><h3>Migration</h3><p>Moving websites from WordPress to HubSpot CMS, so the site and the CRM live in one place.</p></div>
+      <div class="rv"><span class="num micro">04</span><h3>Workflows</h3><p>Lead routing, deduplication, marketing and sales processes that fire on the right triggers.</p></div>
+      <div class="rv"><span class="num micro">05</span><h3>Integrations</h3><p>Custom API integrations and webhooks between HubSpot and the systems you already use.</p></div>
+      <div class="rv"><span class="num micro">06</span><h3>Portal audit</h3><p>What works, what is broken or duplicated, and a prioritized fix list your team can act on.</p></div>
     </div>
   </div>
 </section>
 
-<section id="work" class="work">
+<section class="band">
   <div class="wrap">
-    <h2>Selected work</h2>
-    <p class="sub">Client names are kept private. Happy to walk through any of these in detail.</p>
-    <div class="grid">
-      <div class="card"><span class="tag">RegTech · Switzerland</span><h3>CRM and sales pipeline from scratch</h3><p>A HubSpot CRM, pipelines and automation for a Swiss RegTech firm.</p></div>
-      <div class="card"><span class="tag">Climate fintech · Oslo</span><h3>Website and inbound demo routing</h3><p>A HubSpot website, CRM and routing for the inbound demo flow of a SaaS company.</p></div>
-      <div class="card"><span class="tag">Fundraising SaaS · Europe</span><h3>One CMS for two brands</h3><p>Custom CMS development across two brands after an acquisition.</p></div>
-      <div class="card"><span class="tag">Travel · via DataArt</span><h3>Enterprise CRM architecture</h3><p>Lead routing, owner logic, booking tasks and service tickets for a luxury cruise line.</p></div>
-      <div class="card"><span class="tag">Education · Japan</span><h3>School website on HubSpot</h3><p>A HubSpot website for an international school.</p></div>
-      <div class="card"><span class="tag">Studio</span><h3>.HUB</h3><p>I founded .HUB, a boutique HubSpot studio, so there is a team behind me when the scope grows.</p></div>
+    <div class="head rv">
+      <span class="kicker micro">How it works</span>
+      <h2>Three steps, <em>no guesswork</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="micro">Step 1</span><h3>A short call</h3><p>30 or 60 minutes on what is not working and what you need HubSpot to do.</p></div>
+      <div class="step rv"><span class="micro">Step 2</span><h3>A clear plan</h3><p>Scope, order of work and what it would take, so you decide with the numbers in front of you.</p></div>
+      <div class="step rv"><span class="micro">Step 3</span><h3>Build and hand over</h3><p>The work, documented, so your team can run and change it without me.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker micro">Selected work</span>
+      <h2>From Zug to <em>Nagoya</em></h2>
+      <p>Client names stay private. Happy to walk through any of these in detail.</p>
+    </div>
+    <div class="cases">
+      <div class="case rv"><span class="micro">RegTech · Switzerland</span><h3>CRM and sales pipeline from scratch</h3><p>Pipelines and automation that gave a multi-segment sales team visibility.</p></div>
+      <div class="case rv"><span class="micro">Climate fintech · Oslo</span><h3>Website and demo routing</h3><p>A HubSpot website, CRM and routing for the inbound demo flow.</p></div>
+      <div class="case rv"><span class="micro">Fundraising SaaS · Europe</span><h3>One CMS for two brands</h3><p>Custom themes and modules across two brands after an acquisition, and a website relaunch.</p></div>
+      <div class="case rv"><span class="micro">Travel · via DataArt</span><h3>Enterprise CRM architecture</h3><p>Lead routing, owner logic, booking tasks and service tickets for a luxury cruise line.</p></div>
+      <div class="case rv"><span class="micro">Water tech · 55+ countries</span><h3>CMS and CRM hygiene at scale</h3><p>HubSpot CMS work and reporting hygiene as a global pipeline grew.</p></div>
+      <div class="case rv"><span class="micro">Education · Japan</span><h3>International school website</h3><p>A HubSpot website for an IB school.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker micro">What clients say</span>
+      <h2>Proactive, detail-oriented, <em>easy to talk to</em></h2>
+    </div>
+    <div class="reviews">
+      <figure class="review big rv"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“She understands how things connect, spots what's missing, and comes up with solutions that actually make work easier.”</blockquote><cite>Swiss RegTech company</cite></figure>
+      <figure class="review rv"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Working with Maria has been great. She has a lot of expertise in web development and if she doesn't have experience in something, she learns it for us. She has been a huge help for multiple projects on our HubSpot CMS.”</blockquote><cite>Marketing Manager, water-tech company</cite></figure>
+      <figure class="review rv"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.”</blockquote><cite>International school, Japan</cite></figure>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <blockquote>“She understands how things connect, spots what's missing, and comes up with solutions that actually make work easier.”<cite>Swiss RegTech client</cite></blockquote>
-  </div>
-</section>
-
-<section class="work">
   <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p class="sub" style="margin-bottom:0">Ten years in IT, most of them in HubSpot. Less talking, more clicking.</p>
+    <div class="rv">
+      <span class="kicker micro">About</span>
+      <h2>Ten years in IT, <em>most of them in HubSpot</em></h2>
+      <p>I lead HubSpot architecture at DataArt and run .HUB, a boutique HubSpot studio, so there is a team behind me when your scope grows. Less talking, more clicking.</p>
     </div>
-    <ul>
-      <li>Lead HubSpot Architect at DataArt</li>
-      <li>Founder of .HUB, a boutique HubSpot studio</li>
-      <li>HubSpot Marketplace publisher</li>
-      <li>Facilitator on HubSpot AI bootcamps</li>
-      <li>Moving to Berlin in January 2027, working with teams worldwide</li>
-      <li>English and Ukrainian</li>
+    <ul class="facts rv">
+      <li>Role<span>Lead HubSpot Architect, DataArt</span></li>
+      <li>Studio<span>Founder of .HUB</span></li>
+      <li>Community<span>HubSpot Marketplace publisher · AI bootcamp facilitator</span></li>
+      <li>Location<span>Berlin from January 2027 · clients worldwide</span></li>
+      <li>Languages<span>English · Ukrainian</span></li>
     </ul>
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="band">
   <div class="wrap">
-    <h2>Questions people ask</h2>
-    <details><summary>Which HubSpot hubs do you work with?</summary><p>Sales Hub, Marketing Hub, Service Hub, Content Hub and Operations Hub, on any tier. Most projects touch the CRM, the website and automation together.</p></details>
-    <details><summary>Can you migrate a WordPress site to HubSpot?</summary><p>Yes. I have moved sites from WordPress to HubSpot CMS, including custom themes and HubL modules, so the site and the CRM live in one place.</p></details>
-    <details><summary>Do you audit existing HubSpot portals?</summary><p>Yes. I review properties, workflows, lists, pipelines and reports and hand over a prioritized fix list, so the fixes can be done in-house, with me, or with anyone else.</p></details>
-    <details><summary>How do we start?</summary><p>Book a consultation or send me a message on Upwork with what is not working in your HubSpot. I reply with a short plan and what it would take.</p></details>
+    <div class="head rv"><span class="kicker micro">FAQ</span><h2>Before you <em>book</em></h2></div>
+    <div class="faq">
+      <details><summary>How do we work together?</summary><p>Through Upwork: a 30 or 60 minute consultation first, then hourly or a fixed scope. Contracts, payments and reviews stay on the platform.</p></details>
+      <details><summary>Which HubSpot hubs do you work with?</summary><p>Sales Hub, Marketing Hub, Service Hub, Content Hub and Operations Hub, on any tier. Most projects touch the CRM, the website and automation together.</p></details>
+      <details><summary>Can you migrate a WordPress site to HubSpot?</summary><p>Yes. I have moved sites from WordPress to HubSpot CMS, including custom themes and HubL modules, so the site and the CRM live in one place.</p></details>
+      <details><summary>Do you audit existing HubSpot portals?</summary><p>Yes. I review properties, workflows, lists, pipelines and reports and hand over a prioritized fix list, so the fixes can be done in-house, with me, or with anyone else.</p></details>
+      <details><summary>Will you sign an NDA?</summary><p>Yes. Most of my client work is under NDA, and I am happy to sign one before we look at your portal.</p></details>
+    </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section class="final">
   <div class="wrap">
-    <h2>Tell me what's not working in your HubSpot</h2>
-    <p class="sub">A short call is usually enough to see what it would take.</p>
+    <h2>Tell me what's not working <em>in your HubSpot</em></h2>
+    <p>A short call is usually enough to see what it would take.</p>
     <div class="ctas">
-      <a class="btn btn-main" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a consultation</a>
-      <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Upwork profile</a>
+      <a class="btn btn-light" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min consultation</a>
+      <a class="btn btn-outline" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Upwork profile</a>
     </div>
+    <p class="reassure" style="margin:18px auto 0;font-size:15px">Booked and paid through Upwork.</p>
   </div>
 </section>
 </main>
 
-<footer>© 2026 Mariia Shutiak · HubSpot consultant &amp; developer</footer>
+<footer><div class="wrap"><span>© 2026 Mariia Shutiak</span><span>HubSpot consultant &amp; developer</span></div></footer>
+
+<div class="sticky"><a class="btn btn-dark" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min consultation</a></div>
+
+<script>
+(()=>{const els=document.querySelectorAll('.rv');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...e.target.parentNode.children].indexOf(e.target);e.target.style.transitionDelay=(i*90)+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+els.forEach(e=>io.observe(e))})();
+</script>
 </body>
 </html>
