@@ -108,13 +108,30 @@ header .btn{font-size:14px;padding:11px 20px}
 .orb-a{top:-14%;left:-6%;width:min(46vw,560px);height:min(46vw,560px);background:radial-gradient(circle,rgba(139,92,246,.5),transparent 66%);filter:blur(46px);animation:orbDrift 20s ease-in-out infinite}
 .orb-b{top:-6%;right:-8%;width:min(42vw,520px);height:min(42vw,520px);background:radial-gradient(circle,rgba(232,137,90,.42),transparent 66%);filter:blur(48px);animation:orbDrift 26s ease-in-out infinite reverse}
 .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 22%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 22%,#000,transparent 72%)}
-.hero-in{position:relative;max-width:1200px;margin:0 auto;padding:clamp(56px,9vw,108px) var(--padx) clamp(40px,5vw,68px);text-align:center}
-.hero-in>*{animation:heroRise 1s var(--ease) both}
-.hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}.hero-in>*:nth-child(4){animation-delay:.24s}.hero-in>*:nth-child(5){animation-delay:.36s}
-.pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line-2);padding:5px 8px 5px 5px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);margin:0 auto 30px}
-.pill img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:top;background:var(--tint)}
-.pill .chip{background:var(--tint);color:var(--v1);font-size:12px;padding:3px 9px;border-radius:999px}
-.hero h1{font-weight:700;font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;letter-spacing:-.035em;margin:0 auto;max-width:16ch}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) var(--padx) clamp(48px,6vw,80px);display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero-txt>*,.hero-photo{animation:heroRise 1s var(--ease) both}
+.hero-txt>*:nth-child(2){animation-delay:.08s}.hero-txt>*:nth-child(3){animation-delay:.16s}.hero-txt>*:nth-child(4){animation-delay:.24s}.hero-txt>*:nth-child(5){animation-delay:.32s}.hero-photo{animation-delay:.2s}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line-2);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);margin:0 0 26px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.hero h1{font-weight:700;font-size:clamp(2.6rem,5.4vw,4.7rem);line-height:.98;letter-spacing:-.035em;margin:0}
+.hero .lead{margin:24px 0 0!important}
+.hero .cta-row{justify-content:flex-start;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span::before{content:"✓";width:20px;height:20px;border-radius:6px;background:var(--tint);color:var(--v1);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.hero-photo{position:relative;margin:0}
+.frame{position:relative;border-radius:28px;height:clamp(460px,46vw,600px);background:radial-gradient(circle at 28% 22%,rgba(139,92,246,.55),transparent 58%),radial-gradient(circle at 82% 78%,rgba(240,103,31,.45),transparent 58%),linear-gradient(160deg,#EDE9FB,#FBEFE7);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 50px 100px -60px rgba(60,40,140,.55)}
+.frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:22px 22px;opacity:.6}
+.frame img{position:relative;height:96%;width:auto;object-fit:contain}
+.fb{position:absolute;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 24px 48px -28px rgba(20,18,40,.45)}
+.fb-top{top:28px;left:-28px;display:flex;align-items:center;gap:10px;padding:12px 16px;animation:floaty 6s ease-in-out infinite}
+.fb-top .ic{width:32px;height:32px;border-radius:10px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.fb-top b{display:block;font-size:13.5px;line-height:1.2}
+.fb-top small{font-size:12px;color:var(--ink-3)}
+.fb-quote{right:-24px;bottom:32px;max-width:280px;padding:16px 18px;animation:floaty 7s ease-in-out infinite 1.2s}
+.fb-quote .stars{font-size:12px;margin-bottom:8px}
+.fb-quote q{display:block;font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.3;letter-spacing:-.01em;quotes:"“" "”"}
+.fb-quote small{display:block;margin-top:8px;font-size:12px;color:var(--ink-3);font-weight:600}
 .rot{display:inline-block;line-height:1.12;padding-bottom:.08em;background:linear-gradient(90deg,#8B5CF6 0%,#B96CA6 42%,#E8895A 82%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .42s ease,transform .55s var(--ease),background-position .95s var(--ease)}
 .rot.out{opacity:0;transform:translateX(-10px);background-position:100% 50%}
 .hero .lead{font-size:clamp(1.05rem,2vw,1.32rem);line-height:1.5;color:var(--ink-2);margin:26px auto 0;max-width:52ch}
@@ -122,30 +139,6 @@ header .btn{font-size:14px;padding:11px 20px}
 .cta-row .btn{font-size:16px;padding:15px 26px}
 .note{font-size:13.5px;color:var(--ink-3);margin-top:16px}
 
-/* hero preview card */
-.preview{position:relative;max-width:1000px;margin:clamp(44px,6vw,72px) auto 0}
-.preview .float{animation:floatCard 9s ease-in-out infinite 1.4s}
-.card{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 40px 90px -50px rgba(20,18,40,.45);overflow:hidden;text-align:left}
-.card-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.card-top i{width:10px;height:10px;border-radius:50%;background:#E7E4DC}
-.card-top b{margin-left:8px;font-size:12.5px;color:var(--ink-3);font-weight:500}
-.card-top em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;color:var(--v1);background:var(--tint);padding:4px 10px;border-radius:999px}
-.card-body{display:grid;grid-template-columns:1.5fr 1fr}
-.card-l{padding:26px 28px;border-right:1px solid var(--line)}
-.card-r{padding:22px 24px}
-.k{font-size:12.5px;color:var(--ink-3);font-weight:500;margin-bottom:6px}
-.big{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.03em}
-.ok{font-size:12px;font-weight:600;color:#15803D;background:#E7F4EC;padding:5px 11px;border-radius:999px;white-space:nowrap}
-.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:22px}
-.bars span{flex:1;border-radius:7px 7px 3px 3px;transform-origin:bottom;animation:barGrow .9s var(--ease) both}
-.stage{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:14px;font-weight:500}
-.stage span{display:flex;align-items:center;gap:10px}
-.stage span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.stage small{font-size:12.5px;color:var(--ink-3);font-weight:600}
-.badge{position:absolute;right:-18px;top:-22px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px -24px rgba(20,18,40,.4);animation:floaty 6s ease-in-out infinite;display:flex;align-items:center;gap:9px;text-align:left}
-.badge>span{width:30px;height:30px;border-radius:9px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
-.badge b{display:block;font-size:13px;line-height:1.2}
-.badge small{font-size:11.5px;color:var(--ink-3)}
 
 /* strip */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
@@ -204,11 +197,14 @@ dl.facts dd{margin:0;font-size:15.5px;font-weight:500;line-height:1.45}
 .checks div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;font-weight:500}
 .checks div::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--tint);color:var(--v1);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
 .about .btn{margin-top:30px}
-.portrait{margin:0;background:var(--surface);border:1px solid var(--line-2);border-radius:22px;padding:16px;box-shadow:0 40px 80px -52px rgba(20,18,40,.42)}
-.portrait div{border-radius:14px;height:clamp(380px,40vw,480px);background:radial-gradient(circle at 30% 20%,rgba(139,92,246,.35),transparent 60%),radial-gradient(circle at 80% 80%,rgba(240,103,31,.3),transparent 60%),var(--tint);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
-.portrait img{height:94%;width:auto;object-fit:contain}
-.portrait figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.3}
-.portrait figcaption b{display:block;font-size:14.5px}
+.aq{margin:0;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--dark-2),var(--dark));color:#fff;border-radius:22px;padding:clamp(34px,4vw,52px);box-shadow:0 36px 70px -40px rgba(120,60,210,.6)}
+.aq::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(240,103,31,.45),transparent 65%);filter:blur(20px)}
+.aq .stars{color:var(--v2)}
+.aq blockquote{position:relative;margin:0 0 30px;font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:-.02em}
+.aq figcaption{position:relative;display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.aq figcaption>span{width:46px;height:46px;border-radius:50%;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.aq figcaption b{display:block}
+.aq figcaption small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
 
 /* process */
 .proc-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:clamp(36px,4vw,52px)}
@@ -336,8 +332,9 @@ footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(28px,3vw,40px
 
 @media (max-width:960px){
   header nav{display:none}
-  .card-body{grid-template-columns:1fr}.card-l{border-right:0;border-bottom:1px solid var(--line)}
-  .badge{right:8px}
+  .hero-in{grid-template-columns:1fr}
+  .frame{height:clamp(420px,110vw,540px)}
+  .fb-top{left:12px;top:16px}.fb-quote{right:12px;bottom:16px;max-width:240px}
   .two,.about{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr 1fr}.s4,.s3,.s2{grid-column:span 2}
   .wgrid{grid-template-columns:1fr}.wt.w2,.wt.w3{grid-column:auto}.wt{min-height:300px}
@@ -378,45 +375,27 @@ footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(28px,3vw,40px
     <div class="orb orb-b" aria-hidden="true"></div>
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="hero-in">
-      <div class="pill"><img src="mariia.png" alt="" width="28" height="28">HubSpot consultant · since 2017 <span class="chip">15 portals</span></div>
+      <div class="hero-txt">
+      <div class="pill"><span class="dot"></span>HubSpot consultant &amp; developer · since 2017</div>
       <h1>The HubSpot portal your team<br><span class="rot" id="rot">wants to use.</span></h1>
       <p class="lead">I'm Mariia. I set up the CRM, build the CMS and automate the marketing, then layer in Breeze, HubSpot's AI, on a foundation clean enough for it to pay off.</p>
       <div class="cta-row">
         <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
         <a class="btn btn-out" href="#work">See the work</a>
       </div>
-      <div class="preview" aria-hidden="true">
-        <div class="float">
-          <div class="card">
-            <div class="card-top"><i></i><i></i><i></i><b>app.hubspot · deals</b><em>Live</em></div>
-            <div class="card-body">
-              <div class="card-l">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-                  <div><div class="k">Pipeline</div><div class="big">One source of truth</div></div>
-                  <span class="ok">✓ Clean data</span>
-                </div>
-                <div class="bars">
-                  <span style="height:38%;background:#E7E4DC;animation-delay:.55s"></span>
-                  <span style="height:54%;background:#E7E4DC;animation-delay:.62s"></span>
-                  <span style="height:46%;background:#E7E4DC;animation-delay:.69s"></span>
-                  <span style="height:68%;background:#D8D2F2;animation-delay:.76s"></span>
-                  <span style="height:60%;background:#B7AAF0;animation-delay:.83s"></span>
-                  <span style="height:82%;background:#8B5CF6;animation-delay:.9s"></span>
-                  <span style="height:94%;background:#5B4BE8;animation-delay:.97s"></span>
-                </div>
-              </div>
-              <div class="card-r">
-                <div class="k" style="margin-bottom:16px">Lead routing</div>
-                <div class="stage" style="--c:#5B4BE8"><span>New lead</span><small>Owner set</small></div>
-                <div class="stage" style="--c:#8B5CF6"><span>Qualified</span><small>Task created</small></div>
-                <div class="stage" style="--c:#C2569E"><span>Proposal</span><small>Deal synced</small></div>
-                <div class="stage" style="--c:#F0671F"><span>Won</span><small>Handed to CS</small></div>
-              </div>
-            </div>
-          </div>
-          <div class="badge"><span>AI</span><div><b>Breeze agent</b><small>on a clean portal</small></div></div>
-        </div>
+      <div class="trust"><span>100% Job Success</span><span>Top 10% on Upwork</span><span>15 portals · 9 countries</span></div>
       </div>
+      <figure class="hero-photo">
+        <div class="frame">
+          <img src="mariia.png" alt="Mariia Shutiak, HubSpot consultant and developer" width="408" height="612" fetchpriority="high">
+        </div>
+        <div class="fb fb-top"><span class="ic">AI</span><div><b>Breeze on a clean portal</b><small>CRM · CMS · automation</small></div></div>
+        <figcaption class="fb fb-quote">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <q>Would really recommend Mariia for anyone looking for a HubSpot expert.</q>
+          <small>CEO, climate-fintech SaaS · Norway</small>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -510,8 +489,10 @@ footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(28px,3vw,40px
         </div>
         <a class="btn btn-ink" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">See my Upwork profile →</a>
       </div>
-      <figure class="portrait rv">
-        <div><img src="mariia.png" alt="Mariia Shutiak, HubSpot consultant" width="408" height="612" loading="lazy"><figcaption><b>Mariia Shutiak</b>HubSpot consultant &amp; developer</figcaption></div>
+      <figure class="aq rv">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <blockquote>“Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.”</blockquote>
+        <figcaption><span>I</span><div><b>International school</b><small>Japan</small></div></figcaption>
       </figure>
     </div>
   </section>
@@ -605,9 +586,9 @@ footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(28px,3vw,40px
       </figure>
       <figure class="q s2 rv">
         <div class="stars" aria-label="5 stars">★★★★★</div>
-        <h3>“Would really recommend.”</h3>
-        <blockquote>“Would really recommend Mariia for anyone looking for a HubSpot expert.”</blockquote>
-        <figcaption><span>C</span><div><b>CEO, climate-fintech SaaS</b><small>Norway</small></div></figcaption>
+        <h3>“Excellent design capabilities.”</h3>
+        <blockquote>“Very communicative, quick work, excellent design capabilities.”</blockquote>
+        <figcaption><span>L</span><div><b>Litigation-software company</b><small>USA</small></div></figcaption>
       </figure>
       <figure class="q s3 rv">
         <div class="stars" aria-label="5 stars">★★★★★</div>
