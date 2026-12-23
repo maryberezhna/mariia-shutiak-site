@@ -11,9 +11,6 @@
 <meta property="og:type" content="profile">
 <meta property="og:image" content="mariia.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,685 +46,533 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBFBF9;--surface:#FFFFFF;--ink:#0B0B0F;--ink-2:#52525E;--ink-3:#8E8E99;
-  --dark:#1A1636;--dark-2:#241B48;--line:#ECEAE4;--line-2:#E0DDD5;
-  --v1:#5B4BE8;--v2:#8B5CF6;--pink:#C2569E;--orange:#F0671F;
-  --grad:linear-gradient(110deg,#5B4BE8 0%,#8B5CF6 44%,#F0671F 100%);
-  --grad-soft:linear-gradient(95deg,#8B5CF6 0%,#B96CA6 46%,#F0671F 100%);
-  --tint:#F1EFFB;--tint-2:#FBEFE7;
-  --disp:"Space Grotesk",-apple-system,sans-serif;
-  --body:"Hanken Grotesk",-apple-system,sans-serif;
-  --serif:"Playfair Display",Georgia,serif;
-  --padx:clamp(20px,4vw,40px);--pady:clamp(64px,8vw,104px);
-  --ease:cubic-bezier(.16,.62,.23,.98);
+  --side:#33353A;--side-2:#3E4046;--side-ink:#E9EAEC;--side-mute:#A3A6AD;
+  --canvas:#F1F1EF;--panel:#FFFFFF;--ink:#21232A;--ink-2:#4A4D55;--ink-3:#7C7F87;
+  --line:#E3E2DE;--line-2:#D5D4CF;--accent:#FF5C35;--accent-soft:#FFF1EC;
+  --link:#0B5FCB;--ok:#00A37A;--ok-soft:#E5F6F0;--v:#7B61FF;--v-soft:#F0EDFF;
+  --ui:"Lexend Deca",-apple-system,sans-serif;--serif:"Source Serif 4",Georgia,serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--v2);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--side);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--disp);margin:0}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--padx)}
-.sec{padding:var(--pady) 0;position:relative;overflow:hidden}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--v1);margin-bottom:14px}
-.h2{font-weight:700;font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.03em}
-.btn{text-decoration:none;display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:opacity .2s,transform .25s var(--ease),background .2s}
-.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{opacity:.88}
-.btn-out{background:var(--surface);border:1px solid var(--line-2);color:var(--ink)}.btn-out:hover{background:var(--bg)}
-.btn-grad{background:var(--grad);color:#fff;box-shadow:0 20px 44px -14px rgba(139,92,246,.75)}.btn-grad:hover{transform:translateY(-2px)}
-.btn-white{background:#fff;color:#0E0C0A}.btn-white:hover{opacity:.9}
-.lnk{text-decoration:none;display:inline-flex;align-items:center;gap:7px;color:var(--v1);font-weight:700;font-size:14px;transition:gap .2s}.lnk:hover{gap:11px}
-.dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(20,18,40,.06) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes floatCard{0%,100%{transform:translateY(0) rotate(-.15deg)}50%{transform:translateY(-12px) rotate(.15deg)}}
-@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4%,-6%) scale(1.08)}66%{transform:translate(-5%,4%) scale(.96)}}
-@keyframes hubmarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes metricShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes heroRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-@keyframes barGrow{from{transform:scaleY(.04);opacity:.4}to{transform:scaleY(1);opacity:1}}
+.top{position:sticky;top:0;z-index:40;height:52px;background:var(--side);display:flex;align-items:center;gap:16px;padding:0 16px 0 14px;color:var(--side-ink)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;color:#fff;font-size:13px}
+.top .sp{flex:1}
+.top .meta{font-size:13.5px;color:var(--side-mute);white-space:nowrap}
+.top .meta b{color:var(--side-ink);font-weight:500}
 
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(251,251,249,.78);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
-header .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.mark{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1;text-decoration:none;color:var(--ink)}
-.mark span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header nav{display:flex;gap:30px}
-header nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2)}
-header nav a:hover{color:var(--ink)}
-header .btn{font-size:14px;padding:11px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -10px rgba(255,92,53,.8)}.btn-primary:hover{background:#E8502B}
+.btn-sec{background:#fff;color:var(--ink);border-color:var(--line-2)}.btn-sec:hover{background:var(--canvas)}
+.btn-lg{height:48px;padding:0 24px;font-size:15.5px;border-radius:10px}
 
-/* hero */
-.hero{position:relative;overflow:hidden}
-.orb{position:absolute;border-radius:50%;pointer-events:none}
-.orb-a{top:-14%;left:-6%;width:min(46vw,560px);height:min(46vw,560px);background:radial-gradient(circle,rgba(139,92,246,.5),transparent 66%);filter:blur(46px);animation:orbDrift 20s ease-in-out infinite}
-.orb-b{top:-6%;right:-8%;width:min(42vw,520px);height:min(42vw,520px);background:radial-gradient(circle,rgba(232,137,90,.42),transparent 66%);filter:blur(48px);animation:orbDrift 26s ease-in-out infinite reverse}
-.grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 22%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 22%,#000,transparent 72%)}
-.hero-in{position:relative;max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) var(--padx) clamp(48px,6vw,80px);display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,64px);align-items:center}
-.hero-txt>*,.hero-photo{animation:heroRise 1s var(--ease) both}
-.hero-txt>*:nth-child(2){animation-delay:.08s}.hero-txt>*:nth-child(3){animation-delay:.16s}.hero-txt>*:nth-child(4){animation-delay:.24s}.hero-txt>*:nth-child(5){animation-delay:.32s}.hero-photo{animation-delay:.2s}
-.pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line-2);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);margin:0 0 26px}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
-.hero h1{font-weight:700;font-size:clamp(2.6rem,5.4vw,4.7rem);line-height:.98;letter-spacing:-.035em;margin:0}
-.hero .lead{margin:24px 0 0!important}
-.hero .cta-row{justify-content:flex-start;margin-top:32px}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;font-weight:600;color:var(--ink-2)}
-.trust span{display:inline-flex;align-items:center;gap:8px}
-.trust span::before{content:"✓";width:20px;height:20px;border-radius:6px;background:var(--tint);color:var(--v1);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-.hero-photo{position:relative;margin:0}
-.frame{position:relative;border-radius:28px;height:clamp(460px,46vw,600px);background:radial-gradient(circle at 28% 22%,rgba(139,92,246,.55),transparent 58%),radial-gradient(circle at 82% 78%,rgba(240,103,31,.45),transparent 58%),linear-gradient(160deg,#EDE9FB,#FBEFE7);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 50px 100px -60px rgba(60,40,140,.55)}
-.frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:22px 22px;opacity:.6}
-.frame img{position:relative;height:96%;width:auto;object-fit:contain}
-.fb{position:absolute;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 24px 48px -28px rgba(20,18,40,.45)}
-.fb-top{top:28px;left:-28px;display:flex;align-items:center;gap:10px;padding:12px 16px;animation:floaty 6s ease-in-out infinite}
-.fb-top .ic{width:32px;height:32px;border-radius:10px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
-.fb-top b{display:block;font-size:13.5px;line-height:1.2}
-.fb-top small{font-size:12px;color:var(--ink-3)}
-.fb-quote{right:-24px;bottom:32px;max-width:280px;padding:16px 18px;animation:floaty 7s ease-in-out infinite 1.2s}
-.fb-quote .stars{font-size:12px;margin-bottom:8px}
-.fb-quote q{display:block;font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.3;letter-spacing:-.01em;quotes:"“" "”"}
-.fb-quote small{display:block;margin-top:8px;font-size:12px;color:var(--ink-3);font-weight:600}
-.rot{display:inline-block;line-height:1.12;padding-bottom:.08em;background:linear-gradient(90deg,#8B5CF6 0%,#B96CA6 42%,#E8895A 82%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .42s ease,transform .55s var(--ease),background-position .95s var(--ease)}
-.rot.out{opacity:0;transform:translateX(-10px);background-position:100% 50%}
-.hero .lead{font-size:clamp(1.05rem,2vw,1.32rem);line-height:1.5;color:var(--ink-2);margin:26px auto 0;max-width:52ch}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.cta-row .btn{font-size:16px;padding:15px 26px}
-.note{font-size:13.5px;color:var(--ink-3);margin-top:16px}
+.shell{display:grid;grid-template-columns:64px 1fr;min-height:calc(100vh - 52px)}
+.rail{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;flex-direction:column;gap:4px;padding:8px}
+.rail a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:10px;color:var(--side-ink);text-decoration:none;font-size:10.5px;border:1.5px solid transparent}
+.rail a:hover{background:var(--side-2)}
+.rail a.on{border-color:var(--accent);background:var(--side-2)}
+.rail svg{width:19px;height:19px}
+.main{background:var(--canvas);border-top-left-radius:16px;padding:16px 16px 90px;min-width:0}
 
+.rec{display:grid;grid-template-columns:340px minmax(0,1fr) 340px;gap:16px;align-items:start}
+.col-l,.col-r{display:flex;flex-direction:column;gap:14px;position:sticky;top:68px;max-height:calc(100vh - 84px);overflow:auto;scrollbar-width:thin}
+.col-c{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
 
-/* strip */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
-.strip .wrap{padding-top:24px;padding-bottom:24px;display:flex;align-items:center;gap:clamp(18px,4vw,46px);flex-wrap:wrap;justify-content:center}
-.strip small{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
-.strip span{font-family:var(--disp);font-weight:600;font-size:clamp(15px,1.8vw,19px);letter-spacing:-.02em;color:var(--ink-2);opacity:.85}
+/* identity */
+.idc{padding:16px 20px 20px}
+.crumb{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;color:var(--ink-2)}
+.menu summary::-webkit-details-marker{display:none}
+.menu-l{position:absolute;right:0;top:28px;z-index:5;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);padding:6px;min-width:190px}
+.menu-l a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;font-size:14px}
+.menu-l a:hover{background:var(--canvas)}
+.who{display:flex;align-items:center;gap:14px}
+.av{flex:0 0 auto;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#F5F8FA;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who h1{font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.role{font-size:14px;color:var(--ink-2)}
+.sub{font-size:14px;margin-top:12px}
+.mail{display:inline-flex;align-items:center;gap:6px;color:var(--link);font-size:14px;text-decoration:none;margin-top:2px}
+.mail:hover{text-decoration:underline}
+.mail svg{width:13px;height:13px}
+.acts{display:flex;justify-content:space-between;margin-top:18px}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);text-decoration:none;cursor:pointer}
+.act span{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;background:#fff;transition:border-color .15s,background .15s}
+.act:hover span{border-color:var(--accent);background:var(--accent-soft)}
+.act svg{width:18px;height:18px}
 
-/* what is */
-.what{padding:clamp(48px,6vw,80px) 0}
-.what .glow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 50% 40%,rgba(139,92,246,.16),transparent 58%)}
-.two{position:relative;display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,64px);align-items:start}
-.what h2{font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1;letter-spacing:-.03em}
-.what p.big-p{font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.5;margin:0 0 28px;font-weight:500}
-.what p.big-p strong{font-weight:700}
-dl.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px;margin:0 0 30px}
-dl.facts div{border-top:1px solid var(--line);padding-top:14px}
-dl.facts dt{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
-dl.facts dd{margin:0;font-size:15.5px;font-weight:500;line-height:1.45}
+/* key info + association cards */
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.key,.as{padding:4px 20px 18px}
+.key:not([open]),.as:not([open]){padding-bottom:4px}
+.key>summary,.as>summary{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.key>summary h2,.as>summary h2{font-size:16px;font-weight:500;flex:1;display:flex;align-items:center;gap:10px}
+.key>summary h2::before,.as>summary h2::before{content:"";width:7px;height:7px;border-right:1.6px solid var(--ink-2);border-bottom:1.6px solid var(--ink-2);transform:rotate(45deg);margin:-3px 2px 0}
+.key:not([open])>summary h2::before,.as:not([open])>summary h2::before{transform:rotate(-45deg);margin-top:0}
+.key dl{margin:0}
+.key dl div{padding:9px 0}
+.key dt{font-size:12.5px;color:var(--ink-3)}
+.key dd{margin:2px 0 0;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.key .dot{width:9px;height:9px;border-radius:50%;background:var(--v)}
+.add{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink)}
+.add:hover{color:var(--link)}
+.as-card{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+.as-card b,.as-row b{display:block;font-weight:500;font-size:14.5px}
+.lk{color:var(--link)}
+.as-card span,.as-row span{display:block;font-size:13px;color:var(--ink-2)}
+.as-row{display:block;text-decoration:none;padding:10px 0;border-top:1px solid var(--line)}
+.as-row:first-of-type{border-top:0}
+.as-row em{display:block;font-style:normal;font-size:12.5px;color:var(--accent);margin-top:3px}
+.as-row:hover b{color:var(--link)}
+.as .lnk{background:none;border:0;padding:6px 0 0;color:var(--link);font-weight:500;font-size:14px;cursor:pointer}
+.as-p{font-size:14px;color:var(--ink-2);margin-bottom:12px}
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-decoration:none}
+.file:hover{border-color:var(--accent)}
+.file svg{width:18px;height:18px;color:var(--ink-2)}
+.file span{flex:1}
+.file b{display:block;font-weight:500;font-size:14px;color:var(--link)}
+.file small{font-size:12.5px;color:var(--ink-3)}
 
-/* bento */
-.center-head{text-align:center;max-width:40ch;margin:0 auto clamp(40px,5vw,60px)}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column;min-height:300px;position:relative;overflow:hidden;transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
-.tile:hover{box-shadow:0 30px 60px -40px rgba(40,30,90,.35);transform:translateY(-2px)}
-.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
-.tag{font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--v1);margin-bottom:14px}
-.tile h3{font-weight:600;font-size:clamp(1.3rem,2.2vw,1.85rem);letter-spacing:-.02em;margin:0 0 12px;max-width:20ch;line-height:1.15}
-.tile p{font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:46ch}
-.chips{margin-top:auto;padding-top:26px;display:flex;gap:8px;flex-wrap:wrap}
-.chips span{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-.tile .lnk{margin-top:18px}
-.tile.dark{background:linear-gradient(160deg,var(--dark-2),var(--dark));color:#fff;border:0;justify-content:space-between}
-.tile.dark .tag{color:rgba(255,255,255,.55)}
-.tile.dark .num{font-family:var(--disp);font-size:clamp(3.4rem,7vw,5rem);font-weight:700;line-height:.86;letter-spacing:-.04em}
-.tile.dark p{color:rgba(255,255,255,.7);margin-top:10px;font-size:15px}
-.tile.dark .lnk{color:#fff}
-.tile.tint{background:linear-gradient(150deg,var(--tint),var(--surface))}
-.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-34px -34px 26px;padding:22px;background:var(--bg);border-bottom:1px solid var(--line)}
-.mods i{height:64px;border-radius:10px;background:var(--surface);border:1px solid var(--line-2)}
-.mods i:first-child{grid-column:span 3;height:44px;background:linear-gradient(110deg,rgba(91,75,232,.16),rgba(240,103,31,.14));border-color:transparent}
-.rail{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:12px}
-.rail i{flex:1;height:8px;border-radius:999px;background:var(--grad)}
-.rail .lnk{margin:0;font-size:13px}
+/* center tabs */
+.ctabs{display:grid;grid-template-columns:repeat(3,1fr);background:#E8E8E5;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+.ctabs button{background:none;border:0;padding:13px;font-size:15px;cursor:pointer;color:var(--ink-2);display:flex;justify-content:center;align-items:center;gap:8px}
+.ctabs button.on{background:#fff;color:var(--ink);font-weight:500}
+.cnt{font-size:12px;font-weight:500;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.pane{display:flex;flex-direction:column;gap:14px}
+.pane[hidden]{display:none}
+.pane>.panel:first-child{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
 
-/* honest band */
-.band{background:var(--grad);color:#fff;text-align:center}
-.band .dots{background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:24px 24px;opacity:.6}
-.band p.st{position:relative;font-family:var(--disp);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.7rem);line-height:1.22;letter-spacing:-.03em;margin:0 auto;max-width:22ch}
-.band p.st em{font-weight:700}
-.band p.sub{position:relative;font-size:16.5px;color:rgba(255,255,255,.82);margin:22px auto 0;max-width:48ch}
+.hero{padding:30px clamp(20px,3vw,44px)}
+.hello{font-size:17px;color:var(--ink-2)}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.2vw,3rem);line-height:1.1;letter-spacing:-.015em;margin:14px 0 26px;max-width:20ch}
+.sugg{border:1px solid var(--line-2);border-radius:12px;padding:16px 18px}
+.sugg-h{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15.5px}
+.sugg-h i{width:28px;height:28px;border-radius:8px;background:var(--canvas);display:inline-flex;align-items:center;justify-content:center}
+.sugg-h svg{width:15px;height:15px;color:var(--ink-2)}
+.sg{display:block;border-left:2px solid var(--line-2);margin:14px 0 0 2px;padding:2px 0 2px 16px;text-decoration:none}
+.sg:hover{border-color:var(--accent)}
+.sg b{display:block;font-weight:500;font-size:15.5px}
+.sg:hover b{color:var(--link)}
+.sg span{display:block;font-size:13.5px;color:var(--ink-2)}
+.c-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta-note{font-size:13px;color:var(--ink-3);margin-top:10px}
 
-/* about band */
-.about{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,64px);align-items:center}
-.about .txt{font-size:16.5px;line-height:1.62;color:var(--ink-2);margin:18px 0 26px}
-.checks{display:flex;flex-direction:column;gap:14px}
-.checks div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;font-weight:500}
-.checks div::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--tint);color:var(--v1);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.about .btn{margin-top:30px}
-.aq{margin:0;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--dark-2),var(--dark));color:#fff;border-radius:22px;padding:clamp(34px,4vw,52px);box-shadow:0 36px 70px -40px rgba(120,60,210,.6)}
-.aq::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(240,103,31,.45),transparent 65%);filter:blur(20px)}
-.aq .stars{color:var(--v2)}
-.aq blockquote{position:relative;margin:0 0 30px;font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:-.02em}
-.aq figcaption{position:relative;display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
-.aq figcaption>span{width:46px;height:46px;border-radius:50%;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
-.aq figcaption b{display:block}
-.aq figcaption small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+.blk{padding:24px clamp(18px,2.6vw,30px)}
+.blk-h{margin-bottom:16px}
+.blk-h h2{font-size:21px;font-weight:500}
+.blk-h p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.viewtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.viewtabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px 10px;font-size:14px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.viewtabs button.on{color:var(--ink);border-color:var(--ink);font-weight:500;background:var(--canvas);border-radius:8px 8px 0 0}
+.ctabar{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:12px;background:var(--accent-soft);border:1px solid #FFD9CC}
+.ctabar b{font-weight:500;font-size:15.5px}
+.ctabar span{display:block;font-size:13.5px;color:var(--ink-2)}
+#faq details{border-top:1px solid var(--line)}
+#faq details:last-child{border-bottom:1px solid var(--line)}
+#faq summary{padding:15px 4px;display:flex;align-items:center;gap:12px;font-weight:500}
+#faq summary::before{content:"";border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid var(--ink-2);transition:transform .2s}
+#faq details[open] summary::before{transform:rotate(90deg)}
+#faq details p{padding:0 4px 16px 22px;color:var(--ink-2);font-size:14.5px;max-width:70ch}
 
-/* process */
-.proc-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:clamp(36px,4vw,52px)}
-.proc-head p{font-size:15.5px;color:var(--ink-2);max-width:32ch}
-.track{position:relative;margin-bottom:clamp(28px,3vw,40px)}
-.track .base,.track .fill{position:absolute;top:28px;left:8%;height:3px;border-radius:999px}
-.track .base{right:8%;background:var(--line)}
-.track .fill{background:var(--grad);max-width:84%;transition:width .85s cubic-bezier(.4,0,.2,1)}
-.nodes,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
-.nodes{position:relative}
-.nodes div{display:flex;justify-content:center}
-.node{width:56px;height:56px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:18px;position:relative;z-index:1;background:#fff;color:var(--ink-3);border:2px solid var(--line-2);transition:all .45s cubic-bezier(.4,0,.2,1)}
-.node.done{background:var(--v1);color:#fff;border-color:var(--v1)}
-.node.on{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.14);box-shadow:0 12px 28px -8px rgba(91,75,232,.6)}
-.step{text-align:center;padding:0 clamp(8px,2vw,24px);cursor:pointer;opacity:.5;transition:opacity .45s ease}
-.step.on{opacity:1}
-.step h3{font-weight:700;font-size:clamp(1.2rem,1.8vw,1.5rem);letter-spacing:-.02em;margin:0 0 12px}
-.step p{font-size:15px;line-height:1.58;color:var(--ink-2);margin:0 auto;max-width:34ch}
+/* activity feed */
+.subtabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.subtabs button{background:none;border:0;border-bottom:3px solid transparent;padding:4px 0 12px;font-size:15px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.subtabs button.on{color:var(--ink);font-weight:500;border-color:var(--accent)}
+.fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.fsearch{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-3);flex:0 1 320px;background:#fff}
+.fsearch:focus-within{border-color:var(--ink-2)}
+.fsearch svg{width:16px;height:16px}
+.fsearch input{border:0;outline:0;font:inherit;font-size:14px;color:var(--ink);background:transparent;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{height:36px;padding:0 14px;border-radius:8px;border:0;background:#EDEDEA;font-size:14px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--ink);color:#fff}
+.clear{background:none;border:0;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.mon{font-size:17px;font-weight:400;margin:18px 0 12px}
+#list{display:flex;flex-direction:column;gap:12px}
+.ac{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:#fff}
+.ac[hidden]{display:none}
+.ac-h{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+.ac-t{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.ac-t svg{width:16px;height:16px;color:var(--ink-2)}
+.ac-m{color:var(--ink-2);font-size:13.5px;white-space:nowrap}
+.ac-l{font-size:15px}
+.ac-l b{font-weight:500}
+.ac-l a{color:var(--link);text-decoration:none}
+.vd{background:none;border:0;padding:0;color:var(--link);cursor:pointer;font-size:15px;text-decoration:none}
+.vd:hover,.ac-l a:hover{text-decoration:underline}
+.ac-tags{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);white-space:nowrap}
+.tag.crm{background:#EAF2FF;border-color:#D3E3FB}
+.tag.cms{background:var(--v-soft);border-color:#E0DAFF}
+.tag.aut{background:#FFF4E5;border-color:#FBE3BF}
+.tag.mig{background:#EAF7F2;border-color:#CDEBDF}
+.stars{color:#F5A623;letter-spacing:.08em;font-size:13px;margin-left:4px}
+.ac-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.ac-d[hidden]{display:none}
+.ac-d>div{background:var(--canvas);border-radius:10px;padding:14px 16px}
+.ac-d h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.ac-d ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.5}
+.ac-d li{position:relative;padding-left:22px;margin:6px 0}
+.ac-d li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:600}
+.ac-d blockquote{margin:0;font-family:var(--serif);font-size:16px;line-height:1.5}
+.ac-d blockquote small{display:block;font-family:var(--ui);font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.ac-q{font-family:var(--serif);font-size:16.5px;line-height:1.5}
+.ac-w{font-size:13px;color:var(--ink-3);margin-top:6px}
+.none{color:var(--ink-2);padding:14px 0}
 
-/* work */
-.work .glow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 50% 12%,rgba(139,92,246,.12),transparent 50%)}
-.work-head{position:relative;text-align:center;max-width:820px;margin:0 auto clamp(40px,5vw,60px)}
-.work-head h2{font-weight:700;font-size:clamp(2.2rem,5vw,4rem);line-height:.98;letter-spacing:-.04em}
-.work-head p{color:var(--ink-2);margin-top:16px}
-.wgrid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.wt{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:28px;min-height:380px;box-shadow:0 30px 60px -46px rgba(40,25,90,.5);transition:transform .35s var(--ease);color:#fff}
-.wt:hover{transform:translateY(-6px)}
-.wt.w2{grid-column:span 2}.wt.w3{grid-column:span 3}
-.wt .cat{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.92);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.wt h3{font-weight:700;font-size:clamp(1.4rem,2.2vw,1.9rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
-.wt p{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8);max-width:40ch}
-.work-more{position:relative;text-align:center;margin-top:36px}
+/* workflows */
+.wf-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.canvas{background:#F5F5F3;background-image:radial-gradient(#D9D8D3 1px,transparent 1px);background-size:18px 18px;border:1px solid var(--line);border-radius:12px;padding:28px 16px 32px;overflow:hidden}
+.flow{display:flex;flex-direction:column;align-items:center;max-width:620px;margin:0 auto}
+.flow[hidden]{display:none}
+.nd{width:100%;max-width:400px;background:#fff;border:1px solid var(--line-2);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+.nd-h{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--c)}
+.nd-b{padding:10px 14px 12px}
+.nd-b b{display:block;font-weight:500;font-size:15px}
+.nd-b span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.nd.n-trg{--c:#FF5C35}.nd.n-act{--c:#0B5FCB}.nd.n-br{--c:#7B61FF}.nd.n-dl{--c:#D97706}.nd.n-end{--c:#4A4D55;max-width:160px;text-align:center}
+.ln{width:2px;height:30px;background:#B9B8B2;position:relative}
+.ln::after{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #B9B8B2;color:var(--ink-3);font-size:12px;line-height:16px;text-align:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;position:relative;padding-top:22px}
+.split::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:#B9B8B2}
+.split>div{display:flex;flex-direction:column;align-items:center;position:relative}
+.split>div::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:#B9B8B2}
+.lbl{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.merge{width:50%;height:22px;border:2px solid #B9B8B2;border-top:0;border-radius:0 0 10px 10px}
+.wf-note{text-align:center;font-size:13px;color:var(--ink-3);margin-top:18px}
 
-/* metrics */
-.dark-sec{background:linear-gradient(170deg,var(--dark-2) 0%,var(--dark) 100%);color:#fff}
-.dark-sec .dots{background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px}
-.m-eyebrow{position:relative;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:18px}
-.m-eyebrow span{color:var(--v2)}
-.dark-sec h2{position:relative;font-weight:700;font-size:clamp(2rem,4.4vw,3.4rem);line-height:.98;letter-spacing:-.035em;margin:0 0 clamp(28px,3.5vw,44px)}
-.dark-sec h2 em{font-style:italic}
-.mbar{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--grad);background-size:160% 100%;border-radius:22px;padding:clamp(26px,3vw,40px) clamp(8px,1.5vw,16px);box-shadow:0 36px 70px -40px rgba(120,60,210,.6);animation:metricShift 12s ease-in-out infinite}
-.mbar div{position:relative;padding:0 clamp(18px,2.6vw,40px)}
-.mbar div+div::before{content:"";position:absolute;top:6px;bottom:6px;left:0;width:1px;background:rgba(255,255,255,.22)}
-.mbar b{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:.9;letter-spacing:-.03em}
-.mbar small{display:block;font-size:clamp(11px,1vw,13px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:14px}
+.nd.n-trg{--c:#FF5C35}.nd.n-act{--c:#0B5FCB}.nd.n-br{--c:#7B61FF}.nd.n-dl{--c:#D97706}.nd.n-end{--c:#4A4D55;max-width:160px;text-align:center}
 
-/* testimonials */
-.words{background:#EEEBFA;padding:clamp(56px,7vw,96px) 0 0;overflow:hidden}
-.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.intro-t{grid-column:span 2;background:linear-gradient(160deg,#E4DEF7,#EEEBFA);border-radius:22px;padding:38px 34px;display:flex;flex-direction:column;justify-content:center;min-height:300px}
-.intro-t .m-eyebrow{color:var(--ink-3);letter-spacing:.14em;margin-bottom:24px}
-.intro-t .m-eyebrow span{color:var(--v1)}
-.intro-t h2{font-weight:700;font-size:clamp(2rem,3.2vw,2.7rem);line-height:1.02;letter-spacing:-.03em}
-.intro-t .btn{margin-top:26px;align-self:flex-start;font-size:14px;padding:13px 22px}
-.q{background:var(--surface);border-radius:22px;padding:34px 36px;display:flex;flex-direction:column;box-shadow:0 30px 60px -50px rgba(40,30,90,.35);margin:0}
-.q.s2{grid-column:span 2}.q.s3{grid-column:span 3}
-.stars{color:var(--v1);font-size:15px;letter-spacing:.24em;margin-bottom:22px}
-.q h3{font-weight:600;font-size:clamp(1.15rem,1.7vw,1.4rem);letter-spacing:-.01em;line-height:1.2;margin:0 0 14px}
-.q blockquote{margin:0 0 26px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
-.q figcaption{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px}
-.q figcaption>span{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
-.q figcaption b{display:block;font-size:15.5px;line-height:1.25}
-.q figcaption small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
-.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(91,75,232,.14);padding:clamp(18px,2.6vw,30px) 0;margin-top:clamp(56px,7vw,96px)}
-.marquee div{display:inline-flex;align-items:center;animation:hubmarquee 30s linear infinite;will-change:transform}
-.marquee span{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,68px);letter-spacing:-.03em;padding:0 .3em}
-.marquee i{font-style:normal;font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.4vw,58px);color:var(--v2);padding:0 .25em}
-
-/* ways */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column;background:var(--surface)}
-.plan.feat{background:var(--ink);color:#fff;border-color:var(--ink)}
-.plan .flag{position:absolute;top:-12px;left:30px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em;padding:5px 12px;border-radius:999px}
-.plan h3{font-weight:600;font-size:21px;letter-spacing:-.01em;margin:0 0 4px}
-.plan .best{font-size:13.5px;color:var(--ink-2);margin-bottom:20px}
-.plan .price{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:-.02em;margin-bottom:22px}
-.plan ul{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:11px}
-.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2)}
-.plan li::before{content:"✓";color:var(--v1);font-weight:700}
-.plan.feat .best,.plan.feat li{color:rgba(255,255,255,.7)}
-.plan.feat li::before{color:#fff}
-.plan .btn{margin-top:auto;justify-content:center;font-size:14.5px;padding:13px 18px}
-.plan .btn-soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.plan.feat .btn{background:#fff;color:var(--ink)}
-
-/* faq */
-.faq{max-width:860px;margin:0 auto}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.faq summary{list-style:none;cursor:pointer;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:17.5px;font-weight:600;letter-spacing:-.01em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--v1);display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
-.faq details[open] summary::after{content:"−";background:var(--v1);color:#fff}
-.faq details p{padding:0 26px 24px;font-size:15.5px;line-height:1.62;color:var(--ink-2);max-width:64ch}
-
-/* final cta */
-.final{padding:clamp(24px,4vw,56px) var(--padx) clamp(48px,7vw,96px)}
-.final-card{max-width:1200px;margin:0 auto;background:#0E0C0A;border-radius:clamp(28px,3vw,44px);padding:clamp(48px,6vw,80px) clamp(24px,4vw,56px);text-align:center}
-.final-card .m-eyebrow{color:var(--orange);font-size:clamp(13px,1vw,15px);margin-bottom:clamp(18px,2vw,26px)}
-.final-card h2{font-weight:700;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1;letter-spacing:-.035em;margin:0 auto;max-width:18ch;color:#F5F2EC}
-.final-card h2 em{font-family:var(--serif);font-weight:600;font-style:italic;letter-spacing:-.01em;background:var(--grad-soft);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.final-card p{font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.5;color:rgba(245,242,236,.62);margin:clamp(18px,2.2vw,28px) auto 0;max-width:40ch}
-.final-card .cta-row .btn{font-size:clamp(1rem,1.2vw,1.15rem);padding:16px 32px}
-.final-card .note{color:rgba(245,242,236,.45)}
-
-/* footer */
-footer{background:radial-gradient(120% 140% at 88% 8%,rgba(240,103,31,.5) 0%,rgba(194,86,158,.18) 34%,transparent 60%),#0B0A0E;color:#fff}
-footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(28px,3vw,40px)}
-.fcols{display:grid;grid-template-columns:1.3fr .9fr 1.1fr 1.1fr;gap:clamp(28px,4vw,56px);margin-bottom:clamp(44px,5vw,64px)}
-.fmark{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin-bottom:22px}
-.fmark span{background:var(--grad-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fcols p{font-size:16px;line-height:1.55;color:rgba(255,255,255,.5)}
-.fcols h4{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 24px}
-.fcols a{display:block;font-size:17px;color:rgba(255,255,255,.82);padding:9px 0;text-decoration:none}
-.fcols a:hover{color:#fff}
-.fcols p.me{font-size:17px;line-height:1.5;color:rgba(255,255,255,.9);margin-bottom:22px}
-.fcols a.btn{display:inline-flex;padding:15px 30px;font-size:16px;color:#fff}
-.fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:clamp(22px,2.5vw,30px);border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)}
-
-/* sticky mobile cta */
+/* bottom search pill */
+.ask{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;width:min(480px,calc(100% - 40px));height:50px;padding:0 18px;background:#fff;border:1.5px solid var(--accent);border-radius:999px;box-shadow:0 16px 40px -18px rgba(0,0,0,.4);color:var(--accent)}
+.ask svg{width:18px;height:18px}
+.ask input{flex:1;border:0;outline:0;font:inherit;font-size:15px;color:var(--ink);background:transparent}
 .mcta{display:none}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 4px 4px;font-size:12.5px;color:var(--ink-3)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1.05s var(--ease),transform 1.15s var(--ease)}
-.rv.in{opacity:1;transform:none}
+@media (max-width:1280px){
+  .rec{grid-template-columns:320px minmax(0,1fr)}
+  .col-r{grid-column:1 / -1;position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .main{border-radius:16px 16px 0 0;padding:10px 10px 96px}
+  .top .meta,.top .btn{display:none}
+  .rec{grid-template-columns:1fr}
+  .col-l{position:static;max-height:none}
+  .col-r{display:flex;flex-direction:column;align-items:stretch}
+  .col-r>.panel{width:100%}
+  .hero{padding:24px 18px}
+  .big{font-size:2.1rem}
+  .c-cta .btn{flex:1}
+  .blk{padding:20px 14px}
+  .ac{padding:14px 15px}
+  .ac-h{flex-direction:column;gap:2px}
+  .fsearch{flex:1 1 100%}
+  .ctabar .btn{width:100%}
+  .split{gap:8px}
+  .nd-b b{font-size:14px}.nd-b span{font-size:12.5px}
+  .nd-h{font-size:11px;padding:6px 10px}
+  .canvas{padding:20px 8px 24px}
+  .ask{display:none}
+  .mcta{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;height:52px;align-items:center;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:16px;border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+  .act span{width:46px;height:46px}
+  html{scroll-padding-top:60px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-@media (max-width:960px){
-  header nav{display:none}
-  .hero-in{grid-template-columns:1fr}
-  .frame{height:clamp(420px,110vw,540px)}
-  .fb-top{left:12px;top:16px}.fb-quote{right:12px;bottom:16px;max-width:240px}
-  .two,.about{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr 1fr}.s4,.s3,.s2{grid-column:span 2}
-  .wgrid{grid-template-columns:1fr}.wt.w2,.wt.w3{grid-column:auto}.wt{min-height:300px}
-  .mbar{grid-template-columns:1fr 1fr;row-gap:28px}.mbar div:nth-child(3)::before{display:none}
-  .tgrid{grid-template-columns:1fr}.intro-t,.q.s2,.q.s3{grid-column:auto}
-  .plans{grid-template-columns:1fr;gap:28px}
-  .fcols{grid-template-columns:1fr 1fr}
-}
-@media (max-width:620px){
-  dl.facts{grid-template-columns:1fr}
-  .nodes,.steps{gap:8px}.step{padding:0}.step p{font-size:14px}
-  .fcols{grid-template-columns:1fr}
-  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px;border-radius:999px;box-shadow:0 16px 40px -12px rgba(20,18,40,.5)}
-  footer{padding-bottom:72px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+[data-cv][hidden]{display:none!important}
+
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <a class="mark" href="#top">Mariia <span>Shutiak</span></a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a>
-  </div>
+<header class="top">
+  <a class="logo" href="#"><i>MS</i>Mariia Shutiak</a>
+  <span class="sp"></span>
+  <span class="meta"><b>15</b> portals · <b>9</b> countries · since <b>2017</b></span>
+  <a class="btn btn-primary" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a>
 </header>
-
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="orb orb-a" aria-hidden="true"></div>
-    <div class="orb orb-b" aria-hidden="true"></div>
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="hero-in">
-      <div class="hero-txt">
-      <div class="pill"><span class="dot"></span>HubSpot consultant &amp; developer · since 2017</div>
-      <h1>The HubSpot portal your team<br><span class="rot" id="rot">wants to use.</span></h1>
-      <p class="lead">I'm Mariia. I set up the CRM, build the CMS and automate the marketing, then layer in Breeze, HubSpot's AI, on a foundation clean enough for it to pay off.</p>
-      <div class="cta-row">
-        <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
-        <a class="btn btn-out" href="#work">See the work</a>
-      </div>
-      <div class="trust"><span>100% Job Success</span><span>Top 10% on Upwork</span><span>15 portals · 9 countries</span></div>
-      </div>
-      <figure class="hero-photo">
-        <div class="frame">
-          <img src="mariia.png" alt="Mariia Shutiak, HubSpot consultant and developer" width="408" height="612" fetchpriority="high">
-        </div>
-        <div class="fb fb-top"><span class="ic">AI</span><div><b>Breeze on a clean portal</b><small>CRM · CMS · automation</small></div></div>
-        <figcaption class="fb fb-quote">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <q>Would really recommend Mariia for anyone looking for a HubSpot expert.</q>
-          <small>CEO, climate-fintech SaaS · Norway</small>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- STRIP -->
-  <section class="strip" aria-label="Where clients are">
-    <div class="wrap">
-      <small>Clients in 9 countries, including</small>
-      <span>Switzerland</span><span>Norway</span><span>USA</span><span>Japan</span><span>Ukraine</span>
-    </div>
-  </section>
-
-  <!-- WHAT IS -->
-  <section class="sec what">
-    <div class="glow" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
-    <div class="wrap two">
-      <h2 class="rv">Who is <span class="g">Mariia Shutiak?</span></h2>
-      <div class="rv">
-        <p class="big-p"><strong>Mariia Shutiak is a HubSpot consultant and developer, working in HubSpot since 2017.</strong> She sets up the HubSpot CRM, builds HubSpot CMS websites, automates marketing and sales, and adopts Breeze, HubSpot's AI, on a foundation clean enough for it to pay off. 15 portals shipped across 9 countries.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Lead HubSpot Architect at DataArt</dd></div>
-          <div><dt>Studio</dt><dd>Founder of .HUB, a boutique HubSpot studio</dd></div>
-          <div><dt>Track record</dt><dd>15 portals across 9 countries · Top 10% on Upwork</dd></div>
-          <div><dt>How to start</dt><dd>A 30 or 60 minute consultation, booked on Upwork</dd></div>
-        </dl>
-        <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES BENTO -->
-  <section class="sec" id="services">
-    <div class="wrap">
-      <div class="center-head rv">
-        <div class="eyebrow">One person, the whole stack</div>
-        <h2 class="h2">Everything your portal needs, in one place.</h2>
-      </div>
-      <div class="bento">
-        <div class="tile s4 rv">
-          <div class="tag">CRM &amp; RevOps</div>
-          <h3>A pipeline your whole team can actually see.</h3>
-          <p>Objects, lifecycle stages, deal pipelines, routing and reporting in Sales Hub and Marketing Hub: the clean data model the rest of the stack stands on.</p>
-          <div class="chips"><span>Pipelines</span><span>Lead routing</span><span>Property hygiene</span><span>Reporting</span><span>Portal audit</span></div>
-          <a class="lnk" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Map my pipeline →</a>
-        </div>
-        <div class="tile s2 dark rv">
-          <div class="tag">Since 2017</div>
-          <div>
-            <div class="num g">15</div>
-            <p>portals shipped across SaaS, fintech, agritech, education and nonprofits</p>
-            <a class="lnk" href="#work">See the work →</a>
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <a href="#" data-go="catch" title="Overview" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#" data-go="acts" title="Activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Activity</span></a>
+    <a href="#" data-go="wf" title="Workflows"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="6" cy="19.5" r="2"/><circle cx="18" cy="19.5" r="2"/><path d="M12 6.5v5M12 11.5H6v6M12 11.5h6v6"/></svg><span>Workflows</span></a>
+    <a href="#services" title="Services"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8"/></svg><span>Services</span></a>
+    <a href="#faq" data-go="catch" title="FAQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.1"/></svg><span>FAQ</span></a>
+    <a href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911" title="Book a call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Book</span></a>
+  </nav>
+  <main class="main">
+    <div class="rec">
+      <!-- LEFT -->
+      <div class="col-l">
+        <section class="panel idc">
+          <div class="crumb"><span>‹ Consultants</span>
+            <details class="menu"><summary>Actions ▾</summary><div class="menu-l"><a href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a><a href="cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden>Export CV</a><a href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Open Upwork profile</a></div></details>
           </div>
-        </div>
-        <div class="tile s3 rv">
-          <div class="mods" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="tag">CMS development</div>
-          <h3>Sites and modules, editable without a developer.</h3>
-          <p>Custom themes, HubL modules, landing pages, relaunches and clean migrations from WordPress.</p>
-          <a class="lnk" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Start a CMS build →</a>
-        </div>
-        <div class="tile s3 tint rv">
-          <div class="tag">Automation, integrations &amp; AI</div>
-          <h3>Workflows that run without you watching. Then Breeze on top.</h3>
-          <p>Lifecycle automation, lead flow, API integrations and webhooks, and HubSpot's AI layered on a foundation built to support it.</p>
-          <div class="rail"><i></i><a class="lnk" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Adopt Breeze →</a></div>
-        </div>
+          <div class="who">
+            <div class="av"><img src="mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
+            <div><h1>Mariia Shutiak</h1><div class="role">HubSpot consultant &amp; developer</div></div>
+          </div>
+          <div class="sub">Lead HubSpot Architect at DataArt · founder of .HUB</div>
+          <a class="mail" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Upwork profile <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          <div class="acts">
+            <a class="act" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Book</a>
+            <a class="act" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>Message</a>
+            <a class="act" href="#" data-go="acts" data-k="proj"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg></span>Projects</a>
+            <a class="act" href="cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>CV</a>
+            <a class="act" href="#" data-go="acts" data-k="rev"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Reviews</a>
+          </div>
+        </section>
+        <details class="panel key" open>
+          <summary><h2>Key information</h2></summary>
+          <dl>
+            <div><dt>Lifecycle stage</dt><dd><i class="dot"></i>HubSpot since 2017</dd></div>
+            <div><dt>Track record</dt><dd>15 portals · 9 countries</dd></div>
+            <div><dt>Upwork</dt><dd>Top 10% · 100% Job Success</dd></div>
+            <div><dt>Current role</dt><dd>Lead HubSpot Architect, DataArt</dd></div>
+            <div><dt>Studio</dt><dd>.HUB, a boutique HubSpot studio</dd></div>
+            <div><dt>Community</dt><dd>HubSpot Marketplace publisher · AI bootcamp facilitator</dd></div>
+            <div><dt>Location</dt><dd>Berlin from January 2027 · clients worldwide</dd></div>
+            <div><dt>Languages</dt><dd>English, Ukrainian</dd></div>
+            <div><dt>How to start</dt><dd>30 or 60 min consultation on Upwork</dd></div>
+          </dl>
+        </details>
       </div>
-    </div>
-  </section>
 
-  <!-- HONEST LINE -->
-  <section class="sec band">
-    <div class="dots" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="st rv">AI doesn't fix a messy CRM. It just automates the mess <em>faster.</em></p>
-      <p class="sub rv">I get the foundation right first. That order is the whole job.</p>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="sec" id="about">
-    <div class="wrap about">
-      <div class="rv">
-        <div class="eyebrow">About</div>
-        <h2 class="h2">Ten years in IT, most of them in HubSpot.</h2>
-        <p class="txt">I lead HubSpot architecture at DataArt and run .HUB, a boutique HubSpot studio, so there is a team behind me when your scope grows. Less talking, more clicking.</p>
-        <div class="checks">
-          <div>HubSpot Marketplace publisher</div>
-          <div>Facilitator on HubSpot AI bootcamps</div>
-          <div>100% Job Success and Top 10% on Upwork</div>
-          <div>Berlin from January 2027 · clients worldwide · English and Ukrainian</div>
+      <!-- CENTER -->
+      <div class="col-c">
+        <div class="ctabs" role="tablist"><button class="on" data-t="catch">Overview</button><button data-t="acts">Activity <span class="cnt">18</span></button><button data-t="wf">Workflows</button></div>
+        <div class="pane" data-t="catch">
+          <section class="panel hero">
+            <p class="hello"><span id="greet">Hello</span>, I'm Mariia.</p>
+            <h2 class="big">Your HubSpot, set up so the team trusts it again.</h2>
+            <div class="sugg">
+              <div class="sugg-h"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8"/></svg></i>Suggested next steps for your portal</div>
+              <a class="sg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Audit the portal</b><span>Properties, workflows, lists, pipelines and reports, with a prioritized fix list your team can act on.</span></a>
+              <a class="sg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Give every lead an owner</b><span>Lead routing, round robin and re-assignment, so nothing sits unowned in the pipeline.</span></a>
+              <a class="sg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Put the website and the CRM in one place</b><span>HubSpot CMS themes and modules, or a migration from WordPress.</span></a>
+            </div>
+            <div class="c-cta"><a class="btn btn-primary btn-lg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a><button class="btn btn-sec btn-lg" data-go="acts" data-k="proj">See projects</button></div>
+            <p class="cta-note">Booked and paid on Upwork · 30 or 60 minutes</p>
+          </section>
+          <section class="panel blk" id="faq">
+            <div class="blk-h"><h2>Before you book</h2></div>
+            <details><summary>How do we work together?</summary><p>Through Upwork: a 30 or 60 minute consultation first, then hourly or a fixed scope. Contracts, payments and reviews stay on the platform.</p></details>
+<details><summary>Which HubSpot hubs do you work with?</summary><p>Sales Hub, Marketing Hub, Service Hub, Content Hub and Operations Hub, on any tier. Most projects touch the CRM, the website and automation together.</p></details>
+<details><summary>Can you migrate a WordPress site to HubSpot?</summary><p>Yes. I have moved sites from WordPress to HubSpot CMS, including custom themes and HubL modules, so the site and the CRM live in one place.</p></details>
+<details><summary>Do you audit existing HubSpot portals?</summary><p>Yes. I review properties, workflows, lists, pipelines and reports and hand over a prioritized fix list, so the fixes can be done in-house, with me, or with anyone else.</p></details>
+<details><summary>Will you sign an NDA?</summary><p>Yes. Most of my client work is under NDA, and I am happy to sign one before we look at your portal.</p></details>
+          </section>
         </div>
-        <a class="btn btn-ink" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">See my Upwork profile →</a>
-      </div>
-      <figure class="aq rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>“Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.”</blockquote>
-        <figcaption><span>I</span><div><b>International school</b><small>Japan</small></div></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="sec" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap">
-      <div class="proc-head rv">
-        <div style="max-width:30ch">
-          <div class="eyebrow">How it works</div>
-          <h2 class="h2">Clarity first. Then build.</h2>
+        <div class="pane" data-t="wf" hidden>
+          <section class="panel blk" id="workflows">
+            <div class="blk-h"><h2>Workflows</h2><p>How a project with me runs, and the kind of routing I build in client portals.</p></div>
+            <div class="viewtabs wf-tabs" role="tablist"><button class="on" data-w="1">Working with me</button><button data-w="2">Example: lead routing</button></div>
+            <div class="canvas"><div class="flow" data-w="1"><div class="nd n-trg"><div class="nd-h">Trigger</div><div class="nd-b"><b>You book a call on Upwork</b><span>30 or 60 minutes</span></div></div><div class="ln"></div><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>We talk it through</b><span>What is not working and what you need HubSpot to do</span></div></div><div class="ln"></div><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>You get a clear plan</b><span>Scope, order of work and what it would take</span></div></div><div class="ln"></div><div class="nd n-br"><div class="nd-h">If / then branch</div><div class="nd-b"><b>How do you want to work?</b></div></div><div class="split"><div><span class="lbl">Hourly</span><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>Audits, fixes, ongoing work</b><span>Hours tracked on Upwork</span></div></div></div><div><span class="lbl">Fixed project</span><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>One scoped deliverable</b><span>Milestones on Upwork</span></div></div></div></div><div class="merge"></div><div class="ln"></div><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>Build and hand over</b><span>Documented, so your team can run and change it without me</span></div></div><div class="ln"></div><div class="nd n-end"><div class="nd-h">End</div><div class="nd-b"><b>Done</b></div></div></div><div class="flow" data-w="2" hidden><div class="nd n-trg"><div class="nd-h">Trigger</div><div class="nd-b"><b>A new lead is created</b></div></div><div class="ln"></div><div class="nd n-act"><div class="nd-h">Custom code</div><div class="nd-b"><b>Check ownership</b><span>Does this contact already have an owner?</span></div></div><div class="ln"></div><div class="nd n-br"><div class="nd-h">If / then branch</div><div class="nd-b"><b>Owner found?</b></div></div><div class="split"><div><span class="lbl">Yes</span><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>Keep the owner</b><span>The lead stays with the rep who owns the contact</span></div></div></div><div><span class="lbl">No</span><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>Rotate the lead</b><span>Round robin to an available rep</span></div></div></div></div><div class="merge"></div><div class="ln"></div><div class="nd n-dl"><div class="nd-h">Delay</div><div class="nd-b"><b>Wait 2 business days</b></div></div><div class="ln"></div><div class="nd n-br"><div class="nd-h">If / then branch</div><div class="nd-b"><b>Lead still not worked?</b></div></div><div class="split"><div><span class="lbl">Yes</span><div class="nd n-act"><div class="nd-h">Action</div><div class="nd-b"><b>Re-assign the lead</b><span>To the next available rep</span></div></div></div><div><span class="lbl">No</span><div class="nd n-end"><div class="nd-h">End</div><div class="nd-b"><b>Done</b></div></div></div></div><p class="wf-note">Simplified from a luxury cruise-line portal, built as Lead HubSpot Architect via DataArt.</p></div></div>
+            <div class="ctabar"><div><b>Start with step one</b><span>Book the call. The plan comes after it.</span></div><a class="btn btn-primary btn-lg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a></div>
+          </section>
         </div>
-        <p>I'd rather slow down once at the start than have you pay for it across the next six months.</p>
-        <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Start with a call →</a>
-      </div>
-      <div class="track" aria-hidden="true">
-        <div class="base"></div><div class="fill" id="fill" style="width:16.67%"></div>
-        <div class="nodes">
-          <div><button class="node on" data-i="0" tabindex="-1">01</button></div>
-          <div><button class="node" data-i="1" tabindex="-1">02</button></div>
-          <div><button class="node" data-i="2" tabindex="-1">03</button></div>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step on" data-i="0"><div class="tag">Scope</div><h3>A short call</h3><p>30 or 60 minutes on what is not working and what you need HubSpot to do.</p></div>
-        <div class="step" data-i="1"><div class="tag">Plan</div><h3>A clear plan</h3><p>Scope, order of work and what it would take, so you decide with the numbers in front of you.</p></div>
-        <div class="step" data-i="2"><div class="tag">Build</div><h3>Build and hand over</h3><p>The work, documented, so your team can run and change it without me.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section class="sec work" id="work">
-    <div class="glow" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="work-head rv">
-        <div class="eyebrow">Selected work</div>
-        <h2>From Zug to Nagoya.</h2>
-        <p>Client names stay private. Happy to walk through any of these in detail.</p>
-      </div>
-      <div class="wgrid">
-        <article class="wt w2 rv" style="background:linear-gradient(158deg,#6B4BE8 0%,#3A2585 52%,#1C1340 100%)">
-          <span class="cat">CRM · Switzerland</span>
-          <div><h3>RegTech: CRM and sales pipeline from scratch</h3><p>Pipelines and automation that gave a multi-segment sales team visibility.</p></div>
-        </article>
-        <article class="wt w3 rv" style="background:linear-gradient(150deg,#3E2C8F 0%,#241A52 50%,#15102E 100%)">
-          <span class="cat">CMS + CRM · Oslo</span>
-          <div><h3>Climate fintech: website and demo routing</h3><p>A HubSpot website, CRM and routing for the inbound demo flow.</p></div>
-        </article>
-        <article class="wt w3 rv" style="background:linear-gradient(140deg,#7A4DD6 0%,#4A2E9E 48%,#241852 100%)">
-          <span class="cat">CMS · Europe</span>
-          <div><h3>Fundraising SaaS: one CMS for two brands</h3><p>Custom themes and modules across two brands after an acquisition, and a website relaunch.</p></div>
-        </article>
-        <article class="wt w2 rv" style="background:linear-gradient(135deg,#8B5CF6 0%,#9A53B0 46%,#E8895A 100%)">
-          <span class="cat">Enterprise CRM · via DataArt</span>
-          <div><h3>Luxury cruise line: CRM architecture</h3><p>Lead routing, owner logic, booking tasks and service tickets across six teams.</p></div>
-        </article>
-      </div>
-      <div class="work-more rv"><a class="btn btn-out" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">More work and reviews on Upwork →</a></div>
-    </div>
-  </section>
-
-  <!-- METRICS -->
-  <section class="sec dark-sec">
-    <div class="dots" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="m-eyebrow"><span>06</span>&nbsp;&nbsp;Track record</div>
-      <h2>Quiet work,<br><em class="g">measurable proof.</em></h2>
-      <div class="mbar">
-        <div><b data-count="15">15</b><small>Portals shipped</small></div>
-        <div><b data-count="9">9</b><small>Countries</small></div>
-        <div><b data-count="10">10</b><small>Years in IT</small></div>
-        <div><b data-count="100" data-suffix="%">100%</b><small>Job Success on Upwork</small></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="words">
-    <div class="wrap tgrid">
-      <div class="intro-t rv">
-        <div class="m-eyebrow"><span>07</span>&nbsp;&nbsp;CLIENT WORDS</div>
-        <h2>Quiet results.<br>Loud clients.</h2>
-        <a class="btn btn-ink" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Start your portal →</a>
-      </div>
-      <figure class="q s2 rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <h3>“Spots what's missing.”</h3>
-        <blockquote>“She understands how things connect, spots what's missing, and comes up with solutions that actually make work easier.”</blockquote>
-        <figcaption><span>R</span><div><b>RegTech company</b><small>Switzerland</small></div></figcaption>
-      </figure>
-      <figure class="q s2 rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <h3>“Excellent design capabilities.”</h3>
-        <blockquote>“Very communicative, quick work, excellent design capabilities.”</blockquote>
-        <figcaption><span>L</span><div><b>Litigation-software company</b><small>USA</small></div></figcaption>
-      </figure>
-      <figure class="q s3 rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <h3>“Integrated seamlessly into our team.”</h3>
-        <blockquote>“Within days, we were connected to Mariia who integrated seamlessly into our team. What really stood out was the ongoing support and especially the amazing help during our Website Relaunch.”</blockquote>
-        <figcaption><span>F</span><div><b>Fundraising SaaS</b><small>Europe</small></div></figcaption>
-      </figure>
-      <figure class="q s3 rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <h3>“A huge help for multiple projects.”</h3>
-        <blockquote>“Working with Maria has been great. She has a lot of expertise in web development and if she doesn't have experience in something, she learns it for us. She has been a huge help for multiple projects on our HubSpot CMS.”</blockquote>
-        <figcaption><span>M</span><div><b>Marketing Manager, water-tech company</b><small>USA</small></div></figcaption>
-      </figure>
-    </div>
-    <div class="marquee" aria-hidden="true">
-      <div>
-        <span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i>
-        <span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i><span>DONE QUIETLY WELL</span><i>/</i>
-      </div>
-    </div>
-  </section>
-
-  <!-- WAYS TO WORK -->
-  <section class="sec" style="background:var(--surface);border-bottom:1px solid var(--line)">
-    <div class="wrap">
-      <div class="center-head rv" style="max-width:44ch">
-        <div class="eyebrow">How to work together</div>
-        <h2 class="h2" style="margin-bottom:14px">Three ways to start. All normal.</h2>
-        <p style="color:var(--ink-2)">A consultation to see what it takes, then hourly or a fixed scope. Everything is booked and paid through Upwork.</p>
-      </div>
-      <div class="plans">
-        <div class="plan feat rv">
-          <span class="flag">Start here</span>
-          <h3>Consultation</h3>
-          <div class="best">Best for a first look</div>
-          <div class="price">30 or 60 min</div>
-          <ul><li>What is not working, in your words</li><li>What to fix first</li><li>A clear next step, no obligation</li></ul>
-          <a class="btn" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a>
-        </div>
-        <div class="plan rv">
-          <h3>Hourly</h3>
-          <div class="best">Best for audits &amp; ongoing work</div>
-          <div class="price">Pay for what you use</div>
-          <ul><li>Portal audits and fixes</li><li>Ongoing admin and improvements</li><li>Hours tracked on Upwork</li></ul>
-          <a class="btn btn-soft" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Hire on Upwork</a>
-        </div>
-        <div class="plan rv">
-          <h3>Project</h3>
-          <div class="best">Best for a single clear outcome</div>
-          <div class="price">Fixed scope</div>
-          <ul><li>One scoped deliverable</li><li>Milestones on Upwork</li><li>Clear definition of done</li></ul>
-          <a class="btn btn-soft" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Hire on Upwork</a>
+        <div class="pane" data-t="acts" hidden>
+          <section class="panel blk feed">
+            <div class="subtabs" role="tablist"><button class="on" data-k="all">All</button><button data-k="proj">Projects</button><button data-k="rev">Reviews</button><button data-k="mod">Marketplace</button></div>
+            <div class="fbar"><label class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Search activity: CMS, Norway, WordPress…" aria-label="Search activity"></label>
+              <div class="chips"><button class="chip" data-f="crm">CRM</button><button class="chip" data-f="cms">CMS</button><button class="chip" data-f="aut">Automation</button><button class="chip" data-f="mig">Migration</button><button class="clear" id="clear" hidden>Clear all</button></div></div>
+            <h3 class="mon" id="mon">Since 2017</h3>
+            <div id="list">
+<article class="ac" data-k="proj" data-f="crm aut">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">USA</span></div>
+  <p class="ac-l"><b>Luxury cruise line · via DataArt</b>. Enterprise HubSpot CRM architecture for six teams, as Lead HubSpot Architect. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag crm">CRM</span><span class="tag aut">Automation</span><span class="tag ">Service Hub</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>One HubSpot portal for six teams, from sales and groups to guest relations and voyage operations</li><li>Lead routing: custom-code ownership check, round robin, re-assignment after 2 idle business days</li><li>Owner cascade contact → client → household; bookings follow the travel agent</li><li>Booking tasks timed from sail dates, recalculated when dates move</li><li>Charter custom object with an 11-stage pipeline</li><li>Service tickets with skill routing and business-day SLAs</li><li>Itinerary-change tickets linked to every affected booking</li></ul></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="crm aut">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Switzerland</span></div>
+  <p class="ac-l"><b>RegTech company</b>. HubSpot CRM and sales pipeline set up from scratch. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag crm">CRM</span><span class="tag aut">Automation</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CRM set up from scratch</li><li>Sales pipeline and CRM automation</li><li>Segmentation for a multi-segment go-to-market</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“She understands how things connect, spots what&#x27;s missing, and comes up with solutions that actually make work easier.”<small>RegTech company, Switzerland</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms crm">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Norway</span></div>
+  <p class="ac-l"><b>Climate-fintech SaaS</b>. HubSpot website, CRM and routing for the inbound demo flow. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="tag crm">CRM</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CMS website</li><li>CRM and pipelines</li><li>Routing for the inbound demo flow</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“Would really recommend Mariia for anyone looking for a HubSpot expert.”<small>CEO, climate-fintech SaaS, Norway</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms mig">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Europe</span></div>
+  <p class="ac-l"><b>Fundraising SaaS · two brands</b>. One HubSpot CMS for two brands after an acquisition, and a website relaunch. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="tag mig">Migration</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>Custom HubSpot CMS development across two brands after an acquisition</li><li>Theme work and custom modules</li><li>Lifecycle alignment and a clean post-acquisition migration path</li><li>Website relaunch</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“Within days, we were connected to Mariia who integrated seamlessly into our team. What really stood out was the ongoing support and especially the amazing help during our Website Relaunch.”<small>Fundraising SaaS, Europe</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms crm">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">USA</span></div>
+  <p class="ac-l"><b>Water-tech company · 55+ countries</b>. HubSpot CMS work and CRM hygiene as a global pipeline grew. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="tag crm">CRM hygiene</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CMS work</li><li>Ongoing CRM and reporting hygiene as the global pipeline grew</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“Working with Maria has been great. She has a lot of expertise in web development and if she doesn&#x27;t have experience in something, she learns it for us. She has been a huge help for multiple projects on our HubSpot CMS.”<small>Marketing Manager, water-tech company</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms mig">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Norway</span></div>
+  <p class="ac-l"><b>Digital asset management software</b>. Custom HubSpot CMS and a website migration from WordPress. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="tag mig">From WordPress</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>Custom HubSpot CMS development and custom modules</li><li>Website migration from WordPress</li></ul></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Japan</span></div>
+  <p class="ac-l"><b>International school</b>. HubSpot CMS website for an IB school. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CMS website for an IB school</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.”<small>International school, Japan</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">USA</span></div>
+  <p class="ac-l"><b>Litigation-software company · via .HUB</b>. HubSpot CMS website. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="stars">★★★★★</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CMS website</li></ul></div><div class="dt-rev"><h4>Client review</h4><blockquote>“Very communicative, quick work, excellent design capabilities.”<small>Litigation-software company, USA</small></blockquote></div></div>
+</article>
+<article class="ac" data-k="proj" data-f="cms aut">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></svg>Project</span><span class="ac-m">Ukraine</span></div>
+  <p class="ac-l"><b>Women-in-tech non-profit</b>. HubSpot CMS website and marketing automation. <button class="vd" aria-expanded="false">View details</button></p>
+  <div class="ac-tags"><span class="tag cms">CMS</span><span class="tag aut">Automation</span></div>
+  <div class="ac-d" hidden><div class="dt-scope"><h4>Scope</h4><ul><li>HubSpot CMS website</li><li>Marketing automation</li></ul></div></div>
+</article>
+<article class="ac" data-k="mod" data-f="cms">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 13h6"/></svg>Marketplace module</span><span class="ac-m">by .HUB · all HubSpot plans</span></div>
+  <p class="ac-l">Module <a href="https://ecosystem.hubspot.com/marketplace/modules/tabbed-class-tier-cards-module-by--hub">Tabbed Class Tier Cards</a> published on the HubSpot Marketplace. Tabbed cards for tiered offerings: class levels, course tracks or pricing plans. Folder tabs on desktop, stacked tiers on mobile. <a class="vd" href="https://ecosystem.hubspot.com/marketplace/modules/tabbed-class-tier-cards-module-by--hub">View on Marketplace</a></p>
+</article>
+<article class="ac" data-k="mod" data-f="cms">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 13h6"/></svg>Marketplace module</span><span class="ac-m">by .HUB · all HubSpot plans</span></div>
+  <p class="ac-l">Module <a href="https://ecosystem.hubspot.com/marketplace/modules/interactive-calculator-module-by--hub">Interactive Calculator</a> published on the HubSpot Marketplace. A no-code, formula-driven calculator that takes your theme fonts and colours. Relabel it for an ROI, a project estimate or pricing. <a class="vd" href="https://ecosystem.hubspot.com/marketplace/modules/interactive-calculator-module-by--hub">View on Marketplace</a></p>
+</article>
+<article class="ac" data-k="mod" data-f="cms">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 13h6"/></svg>Marketplace module</span><span class="ac-m">by .HUB · all HubSpot plans</span></div>
+  <p class="ac-l">Module <a href="https://ecosystem.hubspot.com/marketplace/modules/client-review-slider-module-by--hub">Client Review Slider</a> published on the HubSpot Marketplace. Review cards with a quote, star rating, name, role and avatar. Add, reorder or remove reviews in the Content tab, no code. <a class="vd" href="https://ecosystem.hubspot.com/marketplace/modules/client-review-slider-module-by--hub">View on Marketplace</a></p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">Switzerland</span></div>
+  <p class="ac-q">“She&#x27;s very detail-oriented and knows HubSpot inside out, which saves a lot of time and headaches. Communication with her is easy, she&#x27;s proactive, and she always delivers improvements that make the CRM run smoother for everyone.”</p><p class="ac-w">RegTech company</p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">Norway</span></div>
+  <p class="ac-q">“Would really recommend Mariia for anyone looking for a HubSpot expert.”</p><p class="ac-w">CEO, climate-fintech SaaS</p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">Europe</span></div>
+  <p class="ac-q">“Highly recommend if you need fast, trustworthy access to real HubSpot talent.”</p><p class="ac-w">Fundraising SaaS</p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">USA</span></div>
+  <p class="ac-q">“She has a lot of expertise in web development and if she doesn&#x27;t have experience in something, she learns it for us.”</p><p class="ac-w">Marketing Manager, water-tech company</p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">Japan</span></div>
+  <p class="ac-q">“She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects.”</p><p class="ac-w">International school</p>
+</article>
+<article class="ac" data-k="rev" data-f="">
+  <div class="ac-h"><span class="ac-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Review · <span class="stars">★★★★★</span></span><span class="ac-m">USA</span></div>
+  <p class="ac-q">“Very communicative, quick work, excellent design capabilities.”</p><p class="ac-w">Litigation-software company</p>
+</article>
+            </div>
+            <p class="none" id="none" hidden>Nothing matches. Try “CRM” or “CMS”.</p>
+            <div class="ctabar"><div><b>Have a portal like one of these?</b><span>Tell me what is not working. A short call is enough to see what it would take.</span></div><a class="btn btn-primary btn-lg" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a></div>
+          </section>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- FAQ -->
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="center-head rv">
-        <div class="eyebrow">FAQ</div>
-        <h2 class="h2">Questions, answered first.</h2>
-      </div>
-      <div class="faq">
-        <details open><summary>How do we work together?</summary><p>Through Upwork: a 30 or 60 minute consultation first, then hourly or a fixed scope. Contracts, payments and reviews stay on the platform.</p></details>
-        <details><summary>Which HubSpot hubs do you work with?</summary><p>Sales Hub, Marketing Hub, Service Hub, Content Hub and Operations Hub, on any tier. Most projects touch the CRM, the website and automation together.</p></details>
-        <details><summary>Can you migrate a WordPress site to HubSpot?</summary><p>Yes. I have moved sites from WordPress to HubSpot CMS, including custom themes and HubL modules, so the site and the CRM live in one place.</p></details>
-        <details><summary>Do you audit existing HubSpot portals?</summary><p>Yes. I review properties, workflows, lists, pipelines and reports and hand over a prioritized fix list, so the fixes can be done in-house, with me, or with anyone else.</p></details>
-        <details><summary>Will you sign an NDA?</summary><p>Yes. Most of my client work is under NDA, and I am happy to sign one before we look at your portal.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="final">
-    <div class="final-card rv">
-      <div class="m-eyebrow">Let's talk</div>
-      <h2>Tell me about the <em>portal.</em></h2>
-      <p>A short call is enough to start: what you're on, what's broken, and what “done” looks like.</p>
-      <div class="cta-row">
-        <a class="btn btn-grad" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
-        <a class="btn btn-white" href="#work">See the work</a>
-      </div>
-      <div class="note">Booked and paid through Upwork.</div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcols">
-      <div>
-        <div class="fmark">Mariia<br><span>Shutiak</span></div>
-        <p>HubSpot consultant &amp; developer. HubSpot + AI, done quietly well.</p>
-      </div>
-      <div>
-        <h4>Navigate</h4>
-        <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#faq">FAQ</a>
-      </div>
-      <div>
-        <h4>Work with me</h4>
-        <a href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a consultation</a>
-        <a href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979">Upwork profile</a>
-      </div>
-      <div>
-        <h4>The person</h4>
-        <p class="me">Lead HubSpot Architect at DataArt, founder of .HUB.</p>
-        <a class="btn btn-grad" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call →</a>
+      <!-- RIGHT -->
+      <div class="col-r">
+        <details class="panel as" open><summary><h2>Projects (9)</h2><a class="add" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">+ Add yours</a></summary>
+          <div class="as-card"><b class="lk">Luxury cruise line</b><span>USA · CRM, Automation</span></div>
+<div class="as-card"><b class="lk">RegTech company</b><span>Switzerland · CRM, Automation</span></div>
+<div class="as-card"><b class="lk">Climate-fintech SaaS</b><span>Norway · CMS, CRM</span></div>
+          <button class="lnk" data-go="acts" data-k="proj">View all projects →</button>
+        </details>
+        <details class="panel as" id="services" open><summary><h2>Services (6)</h2><a class="add" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">+ Book</a></summary>
+          <a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>CRM setup</b><span>Data model, properties, lifecycle stages, deal pipelines and reporting.</span><em>For when nobody trusts the dashboards →</em></a>
+<a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>HubSpot CMS</b><span>Custom themes, HubL modules, landing pages and relaunches.</span><em>For when marketing waits on a developer →</em></a>
+<a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Migration</b><span>WordPress to HubSpot CMS, so the site and the CRM live in one place.</span><em>For when the site lives on its own island →</em></a>
+<a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Workflows</b><span>Lead routing, deduplication, marketing and sales processes.</span><em>For when nobody wants to switch anything off →</em></a>
+<a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Integrations</b><span>Custom API integrations and webhooks with the systems you use.</span><em>For when data is copied by hand →</em></a>
+<a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911"><b>Portal audit</b><span>What works, what is broken, and a prioritized fix list.</span><em>For when you don't know where to start →</em></a>
+        </details>
+        <details class="panel as" open><summary><h2>Marketplace modules (3)</h2></summary>
+          <a class="as-row" href="https://ecosystem.hubspot.com/marketplace/modules/tabbed-class-tier-cards-module-by--hub"><b class="lk">Tabbed Class Tier Cards</b><span>by .HUB · all HubSpot plans</span></a>
+<a class="as-row" href="https://ecosystem.hubspot.com/marketplace/modules/interactive-calculator-module-by--hub"><b class="lk">Interactive Calculator</b><span>by .HUB · all HubSpot plans</span></a>
+<a class="as-row" href="https://ecosystem.hubspot.com/marketplace/modules/client-review-slider-module-by--hub"><b class="lk">Client Review Slider</b><span>by .HUB · all HubSpot plans</span></a>
+        </details>
+        <details class="panel as" open><summary><h2>Your HubSpot tickets (0)</h2></summary>
+          <p class="as-p">Tell me what is not working in your portal, and it becomes the first ticket.</p>
+          <a class="btn btn-primary" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911" style="width:100%">Book a 30-min call →</a>
+        </details>
+        <details class="panel as" open data-cv hidden><summary><h2>Attachments (1)</h2></summary>
+          <a class="file" href="cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg><span><b>Mariia_Shutiak_CV.pdf</b><small>Export CV</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+        </details>
+        <details class="panel as" open><summary><h2>Payments</h2></summary>
+          <p class="as-p">Contracts, payments and reviews stay on Upwork.</p>
+          <a class="btn btn-sec" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979" style="width:100%">Open Upwork profile</a>
+        </details>
       </div>
     </div>
-    <div class="fine"><span>© 2026 Mariia Shutiak</span><span>HubSpot since 2017 · 15 portals · 9 countries</span></div>
-  </div>
-</footer>
-
+    <div class="foot"><span>© 2026 Mariia Shutiak · HubSpot consultant &amp; developer</span><span>Not affiliated with HubSpot, Inc.</span></div>
+  </main>
+</div>
+<label class="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="ask" type="search" placeholder="Search projects, reviews and modules" aria-label="Search the page"></label>
 <a class="mcta" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
-
 <script>
 (()=>{
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const words=['wants to use.','actually trusts.','never fights.'];let wi=0;const rot=document.getElementById('rot');
-  if(!reduce&&rot)setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},420)},3400);
-  const nodes=[...document.querySelectorAll('.node')],steps=[...document.querySelectorAll('.step')],fill=document.getElementById('fill');let act=0,t;
-  const set=i=>{act=i;nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('done',k<i)});steps.forEach((s,k)=>s.classList.toggle('on',k===i));fill.style.width=((i*2+1)/6*100).toFixed(2)+'%'};
-  if(!reduce)t=setInterval(()=>set((act+1)%3),3200);
-  [...nodes,...steps].forEach(el=>el.addEventListener('click',()=>{clearInterval(t);set(+el.dataset.i)}));
-  const els=[...document.querySelectorAll('.rv')];
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
-  else{
-    const vh=innerHeight;
-    els.forEach(e=>{if(e.getBoundingClientRect().top<vh*.9)e.classList.add('in')});
-    const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;const sib=[...e.parentNode.children].filter(x=>x.classList.contains('rv'));e.style.transitionDelay=Math.min(sib.indexOf(e),5)*90+'ms';e.classList.add('in');io.unobserve(e)}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});
-    els.forEach(e=>{if(!e.classList.contains('in'))io.observe(e)});
-  }
-  if(!reduce&&'IntersectionObserver' in window){
-    const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;cio.unobserve(el);const to=+el.dataset.count,suf=el.dataset.suffix||'',s=performance.now();const tick=n=>{const p=Math.min((n-s)/1600,1);el.textContent=Math.round((1-Math.pow(1-p,3))*to)+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
-    document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-  }
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const h=new Date().getHours();$('#greet').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  if(matchMedia('(max-width:900px)').matches){$('.key').open=false;$$('.col-r details').forEach((d,i)=>{if(i>0)d.open=false})}
+
+  // CV appears only once cv.pdf is uploaded
+  fetch('cv.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$$('[data-cv]').forEach(e=>e.hidden=false)}).catch(()=>{});
+
+  // center tabs
+  const panes=$$('.pane'),ct=$$('.ctabs button'),rail=$$('.rail a');
+  const showTab=t=>{ct.forEach(b=>b.classList.toggle('on',b.dataset.t===t));panes.forEach(p=>p.hidden=p.dataset.t!==t);
+    rail.forEach(a=>a.classList.toggle('on',a.dataset.go===t&&a.getAttribute('href')==='#'))};
+  ct.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+
+  // activity filters
+  let kind='all',chip='',q='';
+  const st=$$('.subtabs button'),chips=$$('.chip'),cards=$$('.ac'),none=$('#none'),clear=$('#clear'),qi=$('#q'),ask=$('#ask');
+  const apply=()=>{let n=0;cards.forEach(c=>{const ok=(kind==='all'||c.dataset.k===kind)&&(!chip||c.dataset.f.split(' ').includes(chip))&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});
+    none.hidden=n>0;clear.hidden=!(chip||q);st.forEach(b=>b.classList.toggle('on',b.dataset.k===kind));chips.forEach(b=>b.classList.toggle('on',b.dataset.f===chip))};
+  st.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;apply()}));
+  chips.forEach(b=>b.addEventListener('click',()=>{chip=chip===b.dataset.f?'':b.dataset.f;apply()}));
+  clear.addEventListener('click',()=>{chip='';q='';qi.value='';ask.value='';apply()});
+  const setQ=v=>{q=v.trim().toLowerCase();qi.value=v;ask.value=v;if(kind!=='all'&&q)kind='all';apply()};
+  qi.addEventListener('input',()=>setQ(qi.value));
+  ask.addEventListener('input',()=>{showTab('acts');setQ(ask.value)});
+  ask.addEventListener('focus',()=>{showTab('acts');$('.col-c').scrollIntoView({behavior:'smooth',block:'start'})});
+
+  // jump links: data-go / data-k
+  $$('[data-go]').forEach(el=>el.addEventListener('click',e=>{const href=el.getAttribute('href');
+    if(!href||href==='#')e.preventDefault();showTab(el.dataset.go);if(el.dataset.k){kind=el.dataset.k;apply()}
+    if(!href||href==='#')$('.col-c').scrollIntoView({behavior:'smooth',block:'start'})}));
+
+  // view details
+  $$('button.vd').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('.ac').querySelector('.ac-d');d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.textContent=d.hidden?'View details':'Hide details'}));
+
+  // workflows
+  const wt=$$('.wf-tabs button');wt.forEach(b=>b.addEventListener('click',()=>{wt.forEach(x=>x.classList.toggle('on',x===b));$$('.flow').forEach(f=>f.hidden=f.dataset.w!==b.dataset.w)}));
+
+  // actions menu closes on outside click
+  document.addEventListener('click',e=>{const m=$('.menu');if(m.open&&!m.contains(e.target))m.open=false});
 })();
+
 </script>
 </body>
 </html>
