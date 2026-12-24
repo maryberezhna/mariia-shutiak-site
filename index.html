@@ -347,10 +347,13 @@ details>summary::-webkit-details-marker{display:none}
 .file small{font-size:12.5px;color:var(--ink-3)}
 
 /* center tabs */
-.ctabs{display:grid;grid-template-columns:repeat(3,1fr);background:#E8E8E5;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
-.ctabs button{background:none;border:0;padding:13px;font-size:15px;cursor:pointer;color:var(--ink-2);display:flex;justify-content:center;align-items:center;gap:8px}
-.ctabs button.on{background:#fff;color:var(--ink);font-weight:500}
-.cnt{font-size:12px;font-weight:500;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.ctabs{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}
+.ctabs button{background:#F3F3F1;border:0;border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 transparent;padding:14px 12px;font-size:15px;cursor:pointer;color:var(--ink-2);display:flex;justify-content:center;align-items:center;gap:8px;transition:background .15s}
+.ctabs button+button{border-left:1px solid var(--line)}
+.ctabs button:hover{background:#ECECE9}
+.ctabs button.on{background:#fff;color:var(--ink);font-weight:500;border-bottom-color:#fff;box-shadow:inset 0 3px 0 var(--accent)}
+.cnt{font-size:12px;font-weight:500;color:var(--ink-2);background:#E6E6E3;border-radius:999px;padding:1px 8px}
+.ctabs button.on .cnt{background:var(--accent-soft);color:#B2420F}
 .pane{display:flex;flex-direction:column;gap:14px}
 .pane[hidden]{display:none}
 .pane>.panel:first-child{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
@@ -583,6 +586,10 @@ details>summary::-webkit-details-marker{display:none}
 .rev q{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.5;quotes:"“" "”"}
 .rev small{display:block;font-size:12.5px;color:var(--ink3);margin-top:5px}
 .ask button{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbar{margin:0 0 10px}.fbar .clear{margin-left:auto;color:var(--link);font-weight:500}
+.subtabs button{font-weight:400}
+#projects .as-p{margin-bottom:6px}
 .ask input::placeholder{color:var(--ink3)}
 [data-blog][hidden]{display:none!important}
 .bl{display:block;text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}.bl:first-child{border-top:0}.bl b{display:block;font-weight:500;font-size:14.5px;color:var(--link)}.bl span{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
@@ -654,8 +661,11 @@ details>summary::-webkit-details-marker{display:none}
         </div>
         <div class="pane" data-t="pr" hidden>
           <section class="panel blk" id="projects">
-            <div class="blk-h"><h2>Activities</h2><p>Nine HubSpot projects. Clients are unnamed, as most of this work is under NDA.</p></div>
-            <div class="chips" role="group" aria-label="Filter projects"><button class="chip on" data-f="all">All</button><button class="chip" data-f="crm">CRM</button><button class="chip" data-f="cms">CMS</button><button class="chip" data-f="aut">Automation</button><button class="chip" data-f="mig">Migration</button></div>
+            <h2 class="sr">Projects</h2>
+            <div class="subtabs" role="group" aria-label="Filter projects"><button class="on" data-f="all">All projects</button><button data-f="crm">CRM</button><button data-f="cms">CMS</button><button data-f="aut">Automation</button><button data-f="mig">Migration</button></div>
+            <div class="fbar"><label class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fsearch" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off"></label><button class="clear" id="toggle-all" type="button">Expand all</button></div>
+            <p class="as-p">Nine HubSpot projects. Clients are unnamed, as most of this work is under NDA.</p>
+            <p class="none" id="none" hidden>Nothing matches. Clear the search or pick another filter.</p>
             <div id="list">
             <div class="grp"><div class="mon">CRM &amp; automation</div>
 <article class="ac" data-tags="aut crm">
@@ -766,7 +776,10 @@ details>summary::-webkit-details-marker{display:none}
   const openHash=()=>{const t=tabOf[location.hash.slice(1)];if(t)showTab(t)};openHash();addEventListener('hashchange',openHash);
   $$('a[href="#workflows"]').forEach(a=>a.addEventListener('click',()=>{showTab('wf');$('.col-c').scrollIntoView({behavior:'smooth',block:'start'})}));
   $$('button.vd').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('.ac').querySelector('.ac-d');d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.textContent=d.hidden?'View details':'Hide details'}));
-  const chips=$$('.chip[data-f]');chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.classList.toggle('on',x===c));const f=c.dataset.f;$$('.ac').forEach(a=>a.hidden=f!=='all'&&!a.dataset.tags.split(' ').includes(f));$$('.grp').forEach(g=>g.hidden=!$$('.ac:not([hidden])',g).length)}));
+  const sub=$$('.subtabs button[data-f]'),fs=$('#fsearch');let f='all';
+  const apply=()=>{const q=fs.value.trim().toLowerCase();$$('.ac').forEach(a=>{const okF=f==='all'||a.dataset.tags.split(' ').includes(f);const okQ=!q||a.textContent.toLowerCase().includes(q);a.hidden=!(okF&&okQ)});$$('.grp').forEach(g=>g.hidden=!$$('.ac:not([hidden])',g).length);$('#none').hidden=!!$$('.ac:not([hidden])').length};
+  sub.forEach(c=>c.addEventListener('click',()=>{sub.forEach(x=>x.classList.toggle('on',x===c));f=c.dataset.f;apply()}));fs.addEventListener('input',apply);
+  const ta=$('#toggle-all');ta.addEventListener('click',()=>{const open=ta.textContent==='Expand all';$$('.ac .ac-d').forEach(d=>d.hidden=!open);$$('button.vd').forEach(b=>{b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide details':'View details'});ta.textContent=open?'Collapse all':'Expand all'});
   const wt=$$('.wf-tabs button');wt.forEach(b=>b.addEventListener('click',()=>{wt.forEach(x=>x.classList.toggle('on',x===b));$$('.flow').forEach(f=>f.hidden=f.dataset.w!==b.dataset.w)}));
   document.addEventListener('click',e=>{const m=$('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false});
   $('#ask').addEventListener('submit',e=>{e.preventDefault();const q=$('#ask input').value.trim();location.href='mailto:'+MAIL+(q?'?subject='+encodeURIComponent(q):'')});
