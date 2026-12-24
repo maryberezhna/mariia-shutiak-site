@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maryberezhna.github.io/mariia-shutiak-site/sitemap.xml

@@ -1,0 +1,23 @@
+# Mariia Shutiak — HubSpot consultant & developer
+
+> HubSpot consultant and developer since 2017. CRM setup, HubSpot CMS development, workflows and custom-code actions, API integrations, portal audits, WordPress and Salesforce migrations to HubSpot, Breeze AI. 15 portals across 9 countries. Berlin from January 2027, clients worldwide. English and Ukrainian.
+
+## Services
+- CRM setup: data model, properties, lifecycle stages, deal pipelines and reporting.
+- HubSpot CMS: custom themes, HubL modules, landing pages and relaunches.
+- Migration: WordPress to HubSpot CMS, so the site and the CRM live in one place.
+- Workflows: lead routing, deduplication, marketing and sales processes.
+- Integrations: custom API integrations and webhooks.
+- Portal audit: what works, what is broken, and a prioritized fix list.
+
+## How to work with me
+- Book a 30- or 60-minute call on Upwork: https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911
+- Email: maryberezhna@gmail.com
+- Hourly or a fixed project, on Upwork or under a direct contract. Most client work is under NDA.
+
+## Links
+- Site: https://maryberezhna.github.io/mariia-shutiak-site/
+- Upwork profile (Top 10%, 100% Job Success): https://www.upwork.com/freelancers/~017b0007e3aa6b8979
+- LinkedIn: https://www.linkedin.com/in/mary-berezhna/
+- GitHub: https://github.com/maryberezhna
+- HubSpot Marketplace modules: Tabbed Class Tier Cards, Interactive Calculator, Client Review Slider.
