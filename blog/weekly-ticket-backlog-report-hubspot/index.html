@@ -5,64 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The report HubSpot can’t build: a weekly ticket backlog — Mariia Shutiak</title>
 <meta name="description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
-<meta property="og:title" content="The report HubSpot can’t build: a weekly ticket backlog">
+<meta property="og:title" content="The report HubSpot can’t build: a weekly ticket backlog — Mariia Shutiak">
 <meta property="og:description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
 <meta property="og:image" content="https://maryberezhna.github.io/mariia-shutiak-site/mariia.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The report HubSpot can’t build: a weekly ticket backlog","description":"A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","author":{"@type":"Person","@id":"https://maryberezhna.github.io/mariia-shutiak-site/#mariia","name":"Mariia Shutiak","url":"https://maryberezhna.github.io/mariia-shutiak-site/"},"mainEntityOfPage":"https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The report HubSpot can’t build: a weekly ticket backlog", "description": "A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "url": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "mainEntityOfPage": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "image": "https://maryberezhna.github.io/mariia-shutiak-site/mariia.png", "author": {"@type": "Person", "@id": "https://maryberezhna.github.io/mariia-shutiak-site/#mariia", "name": "Mariia Shutiak", "url": "https://maryberezhna.github.io/mariia-shutiak-site/"}, "publisher": {"@type": "Person", "name": "Mariia Shutiak"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<style>
-:root{--side:#33353A;--side-ink:#E9EAEC;--canvas:#F1F1EF;--ink:#21232A;--ink-2:#4A4D55;--ink-3:#7C7F87;--line:#E3E2DE;--line-2:#D5D4CF;--accent:#FF5C35;--accent-soft:#FFF1EC;--link:#0B5FCB;--ui:"Lexend Deca",-apple-system,sans-serif;--serif:"Source Serif 4",Georgia,serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--side);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
-.top{position:sticky;top:0;z-index:40;height:52px;background:var(--side);display:flex;align-items:center;gap:16px;padding:0 16px 0 14px;color:var(--side-ink)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:600;font-size:15px}
-.logo i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;color:#fff;font-size:13px}
-.main{background:var(--canvas);border-top-left-radius:16px;min-height:calc(100vh - 52px);padding:16px 16px 60px}
-.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px}
-.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
-.crumb a{color:var(--link);text-decoration:none}.crumb a:hover{text-decoration:underline}
-.crumb span{color:var(--ink-3);font-size:13px}
-.art{padding:28px clamp(20px,4vw,44px) 36px}
-.art h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.01em;max-width:24ch}
-.lede{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink-2);margin:14px 0 0;max-width:62ch}
-.body{font-family:var(--serif);font-size:17.5px;line-height:1.65;margin-top:26px;max-width:62ch}
-.body p{margin:0 0 1.1em}
-.body h2{font-family:var(--ui);font-size:20px;font-weight:500;margin:1.8em 0 .6em}
-.body h3{font-family:var(--ui);font-size:16px;font-weight:500;margin:1.4em 0 .5em}
-.body ul,.body ol{padding-left:1.3em;margin:0 0 1.1em}.body li{margin:.3em 0}
-.body a{color:var(--link)}
-.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
-.body pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5;background:#F5F8FA;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:0 0 1.2em}
-.body pre code{background:none;border:0;padding:0;font-size:inherit}
-.body blockquote{margin:0 0 1.1em;padding:10px 18px;border-left:3px solid var(--accent);background:var(--canvas);border-radius:0 10px 10px 0}
-.body img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.body .note{font-family:var(--ui);font-size:14px;background:#EAF0F6;border:1px solid #CBD6E2;border-radius:8px;padding:10px 14px;color:#33475B}
-.me{display:flex;gap:14px;align-items:center;padding:18px 20px}
-.av{flex:0 0 auto;width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-.me b{display:block;font-weight:500;font-size:15.5px}.me span{display:block;font-size:13.5px;color:var(--ink-2)}
-.me .btn{margin-left:auto;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:500;font-size:14px;text-decoration:none;white-space:nowrap}
-.me .btn:hover{background:#E8502B}
-.foot{text-align:center;font-size:12.5px;color:var(--ink-3);padding-top:10px}
-@media (max-width:640px){.main{padding:10px 10px 40px;border-radius:16px 16px 0 0}.art{padding:22px 18px 28px}.body{font-size:17px}.me{flex-wrap:wrap}.me .btn{margin-left:0;width:100%;justify-content:center}}
-</style>
+<link rel="stylesheet" href="../../site.css">
 </head>
-<body>
+<body class="blog">
 <header class="top"><a class="logo" href="../../"><i>MS</i>Mariia Shutiak</a></header>
-<main class="main"><div class="wrap">
-  <article class="panel">
-    <div class="crumb"><a href="../">← Blog</a><span>24 December 2026 · 4 min read</span></div>
-    <div class="art">
-      <h1>The report HubSpot can’t build: a weekly ticket backlog</h1>
-      <p class="lede">A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.</p>
-      <div class="body">
+<div class="shell">
+  <main class="main">
+    <div class="rec">
+      <div class="col-l">
+        <section class="panel idc">
+          <details class="menu"><summary>Actions ▾</summary><div class="menu-l"><a href="mailto:maryberezhna@gmail.com">Send email</a><a href="https://www.linkedin.com/in/mary-berezhna/" target="_blank" rel="me noopener">Open LinkedIn</a><a href="https://github.com/maryberezhna" target="_blank" rel="me noopener">Open GitHub</a><a href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979" target="_blank" rel="me noopener">Open Upwork profile</a><a href="../../">Open profile page</a></div></details>
+          <div class="who">
+            <div class="av"><img src="../../mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
+            <div><a href="../../" style="text-decoration:none;color:inherit"><h1 style="font-size:22px;font-weight:500;line-height:1.2">Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:maryberezhna@gmail.com">maryberezhna@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
+          </div>
+          <div class="acts">
+            <a class="act" href="mailto:maryberezhna@gmail.com"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email</a>
+            <a class="act" href="https://www.linkedin.com/in/mary-berezhna/" target="_blank" rel="me noopener"><span><b>in</b></span>LinkedIn</a>
+            <a class="act" href="https://github.com/maryberezhna" target="_blank" rel="me noopener"><span><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>GitHub</a>
+            <a class="act" href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979" target="_blank" rel="me noopener"><span><b>Up</b></span>Upwork</a>
+            <a class="act" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911" target="_blank" rel="me noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Book a call</a>
+          </div>
+          <a class="btn btn-primary btn-lg cta-main" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
+          <p class="cta-note">On Upwork, 30 or 60 minutes · or just <a href="mailto:maryberezhna@gmail.com">email me</a></p>
+        </section>
+        <details class="panel key" open>
+          <summary><h2>Key information</h2></summary>
+          <dl>
+            <div><dt>HubSpot</dt><dd><i class="dot"></i>Since 2017</dd></div>
+            <div><dt>Track record</dt><dd>15 portals · 9 countries</dd></div>
+            <div><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979" target="_blank" rel="me noopener">Top 10% · 100% Job Success</a></dd></div>
+            <div><dt>Location</dt><dd>Berlin from January 2027 · clients worldwide</dd></div>
+            <div><dt>Languages</dt><dd>English, Ukrainian</dd></div>
+          </dl>
+        </details>
+      </div>
+
+      <div class="col-c">
+        <article class="panel">
+          <div class="crumb2"><a href="../">← Blog</a><span>24 December 2026 · 4 min read</span></div>
+          <div class="art">
+            <h1>The report HubSpot can’t build: a weekly ticket backlog</h1>
+            <p class="lede">A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.</p>
+            <div class="body">
 <p class="note">From a Service Hub rollout for a luxury cruise line, where I was Lead HubSpot Architect at DataArt in 2025–2026. Names, record IDs and figures are left out on purpose.</p>
 
 <h2>The ask</h2>
@@ -115,15 +112,43 @@ h1,h2,h3,p{margin:0}
 <li>Keep the spreadsheet for one more month and compare. A report nobody trusts gets exported anyway.</li>
 </ul>
 <p>Sources: HubSpot Knowledge Base, <a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot’s default ticket properties</a>, <a href="https://knowledge.hubspot.com/reports/create-a-property-change-event">Create a property change event</a>, <a href="https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder">Create reports with the custom report builder</a> and <a href="https://knowledge.hubspot.com/reports/understand-the-custom-report-builder">Understand the custom report builder</a>, all read on 24 December 2026.</p>
+            </div>
+            <div class="art-end"><p>Have the same problem in your portal? Tell me what is not working, and we will look at it on a 30-minute call.</p><a class="btn btn-primary" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a></div>
+          </div>
+        </article>
       </div>
+
+      <div class="col-r">
+        <details class="panel as" open id="work"><summary><h2>Work with me</h2></summary>
+          <a class="as-row" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911" target="_blank" rel="me noopener"><b class="lk">Book a 30-min call</b><span>On Upwork · 30 or 60 minutes</span></a>
+          <a class="as-row" href="mailto:maryberezhna@gmail.com"><b class="lk">Email me</b><span>Tell me what is not working in your portal</span></a>
+          <a class="as-row" href="../../#workflows"><b class="lk">Hourly or a fixed project</b><span>On Upwork or under a direct contract</span></a>
+        </details>
+        <details class="panel as" open id="more" data-more hidden><summary><h2>More posts</h2></summary>
+          <div id="more-list"></div>
+        </details>
+        <details class="panel as" open id="reviews"><summary><h2>Reviews</h2></summary>
+          <div class="rev"><span class="stars" aria-label="5 of 5 stars">★★★★★</span><q>She understands how things connect, spots what&#x27;s missing, and comes up with solutions that actually make work easier.</q><small>RegTech company, Switzerland</small></div>
+          <div class="rev"><span class="stars" aria-label="5 of 5 stars">★★★★★</span><q>Would really recommend Mariia for anyone looking for a HubSpot expert.</q><small>CEO, climate-fintech SaaS, Norway</small></div>
+          <div class="rev"><span class="stars" aria-label="5 of 5 stars">★★★★★</span><q>Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.</q><small>International school, Japan</small></div>
+          <a class="lnk" href="../../#reviews" style="display:inline-block;text-decoration:none">All 6 reviews</a>
+        </details>
+      </div>
+
     </div>
-  </article>
-  <aside class="panel me">
-    <div class="av"><img src="../../mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
-    <div><b>Mariia Shutiak</b><span>HubSpot consultant &amp; developer since 2017. Hourly or a fixed project, on Upwork or under a direct contract.</span></div>
-    <a class="btn" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
-  </aside>
-  <div class="foot">© 2026 Mariia Shutiak · Not affiliated with HubSpot, Inc.</div>
-</div></main>
+    <div class="foot"><span>© 2026 Mariia Shutiak</span><span>Not affiliated with HubSpot, Inc.</span></div>
+  </main>
+</div>
+<a class="mcta" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  if(matchMedia('(max-width:900px)').matches){$$('.col-l details.key,.col-r details').forEach(d=>d.open=false)}
+  fetch('../posts.json').then(r=>r.ok?r.json():[]).then(ps=>{ps=(Array.isArray(ps)?ps:[]).filter(p=>p.slug!=='weekly-ticket-backlog-report-hubspot').slice(0,3);if(!ps.length)return;const l=$('#more-list');ps.forEach(p=>{const a=document.createElement('a');a.className='bl';a.href='../../blog/'+p.slug+'/';const b=document.createElement('b');b.textContent=p.title;const sp=document.createElement('span');sp.textContent=p.date+(p.read?' · '+p.read:'');a.append(b,sp);l.append(a)});$$('[data-more]').forEach(e=>e.hidden=false)}).catch(()=>{});
+  document.addEventListener('click',e=>{const m=$('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false});
+  const bar=$('.mcta'),main=$('.cta-main');
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(main);
+})();
+</script>
 </body>
 </html>
