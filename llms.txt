@@ -13,7 +13,12 @@
 ## How to work with me
 - Book a 30- or 60-minute call on Upwork: https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911
 - Email: maryberezhna@gmail.com
-- Hourly or a fixed project, on Upwork or under a direct contract. Most client work is under NDA.
+- Hourly or a fixed project, on Upwork or under a direct contract.
+
+## Clients
+- Named: GlobalLedger (RegTech, Switzerland), Netto.eco (climate fintech, Norway), RaiseNow and Koalect (fundraising, Europe), Moleaer (water tech, USA), Imageshop (DAM software, Norway), Nagoya International School (Japan), Vona Tech Community (Ukraine).
+- Under NDA: a luxury cruise line (USA; Lead HubSpot Architect at DataArt, 2025–2026) and a US litigation-software company.
+- Workflow cases from the cruise-line portal, with the problems behind each: https://maryberezhna.github.io/mariia-shutiak-site/#workflows
 
 ## Links
 - Site: https://maryberezhna.github.io/mariia-shutiak-site/
