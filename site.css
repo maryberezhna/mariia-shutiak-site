@@ -399,3 +399,18 @@ details>summary::-webkit-details-marker{display:none}
 .wk-b ul{margin:0;padding-left:18px}.wk-b li+li{margin-top:5px}
 .wk-n{margin-top:12px;font-size:13.5px;color:var(--ink-2)}.wk-n b{font-weight:500;color:var(--ink);margin-right:4px}
 @media(min-width:760px){.wk-b{grid-template-columns:1fr 1fr}.wk-b .goal{grid-column:1/-1}}
+
+/* workflow cases on the canvas, 24.12.2026 */
+.wk-goal{font-size:14.5px;color:var(--ink-2);margin-top:10px}
+.wk .canvas2{border-radius:12px;margin-top:12px}
+.wk-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.wk-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.wc.add{border-color:#7FD1B9;box-shadow:0 0 0 2px #DFF5EE}
+.wc.chg{border-color:#F5C26B;box-shadow:0 0 0 2px #FFF1D6}
+.wc-badge{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:3px;padding:2px 6px}
+.wc.add .wc-badge{background:#DFF5EE;color:#0B6E4F}.wc.chg .wc-badge{background:#FFF1D6;color:#8A5A00}
+.wc-iss{border-top:1px solid #F3C9BE;background:#FFF3F0;padding:9px 12px 11px;font-size:12.5px;line-height:1.5;color:#7A2E1A;border-radius:0 0 6px 6px}
+.wc-iss b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#C2410C;margin-bottom:4px}
+.wc-iss b::before{content:"!";display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#C2410C;color:#fff;font-size:10px;font-weight:700}
+.wc-b b{font-weight:500;color:#1F2B38}
+.wk .wsplit .wbc{min-width:200px}

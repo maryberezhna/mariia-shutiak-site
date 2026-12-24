@@ -77,6 +77,8 @@ def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, curren
 <meta property="og:type" content="{ogtype}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}mariia.png">
+<link rel="icon" href="{SITE}favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="{SITE}apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
