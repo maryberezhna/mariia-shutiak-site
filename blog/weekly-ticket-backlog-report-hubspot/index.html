@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The report HubSpot can’t build: a weekly ticket backlog — Mariia Shutiak</title>
+<meta name="description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
+<link rel="canonical" href="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
+<meta property="og:title" content="The report HubSpot can’t build: a weekly ticket backlog">
+<meta property="og:description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
+<meta property="og:image" content="https://maryberezhna.github.io/mariia-shutiak-site/mariia.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The report HubSpot can’t build: a weekly ticket backlog","description":"A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","author":{"@type":"Person","@id":"https://maryberezhna.github.io/mariia-shutiak-site/#mariia","name":"Mariia Shutiak","url":"https://maryberezhna.github.io/mariia-shutiak-site/"},"mainEntityOfPage":"https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--side:#33353A;--side-ink:#E9EAEC;--canvas:#F1F1EF;--ink:#21232A;--ink-2:#4A4D55;--ink-3:#7C7F87;--line:#E3E2DE;--line-2:#D5D4CF;--accent:#FF5C35;--accent-soft:#FFF1EC;--link:#0B5FCB;--ui:"Lexend Deca",-apple-system,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--side);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.top{position:sticky;top:0;z-index:40;height:52px;background:var(--side);display:flex;align-items:center;gap:16px;padding:0 16px 0 14px;color:var(--side-ink)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:600;font-size:15px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;color:#fff;font-size:13px}
+.main{background:var(--canvas);border-top-left-radius:16px;min-height:calc(100vh - 52px);padding:16px 16px 60px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px}
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.crumb a{color:var(--link);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.crumb span{color:var(--ink-3);font-size:13px}
+.art{padding:28px clamp(20px,4vw,44px) 36px}
+.art h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.01em;max-width:24ch}
+.lede{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink-2);margin:14px 0 0;max-width:62ch}
+.body{font-family:var(--serif);font-size:17.5px;line-height:1.65;margin-top:26px;max-width:62ch}
+.body p{margin:0 0 1.1em}
+.body h2{font-family:var(--ui);font-size:20px;font-weight:500;margin:1.8em 0 .6em}
+.body h3{font-family:var(--ui);font-size:16px;font-weight:500;margin:1.4em 0 .5em}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 1.1em}.body li{margin:.3em 0}
+.body a{color:var(--link)}
+.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.body pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5;background:#F5F8FA;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:0 0 1.2em}
+.body pre code{background:none;border:0;padding:0;font-size:inherit}
+.body blockquote{margin:0 0 1.1em;padding:10px 18px;border-left:3px solid var(--accent);background:var(--canvas);border-radius:0 10px 10px 0}
+.body img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.body .note{font-family:var(--ui);font-size:14px;background:#EAF0F6;border:1px solid #CBD6E2;border-radius:8px;padding:10px 14px;color:#33475B}
+.me{display:flex;gap:14px;align-items:center;padding:18px 20px}
+.av{flex:0 0 auto;width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.me b{display:block;font-weight:500;font-size:15.5px}.me span{display:block;font-size:13.5px;color:var(--ink-2)}
+.me .btn{margin-left:auto;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:var(--accent);color:#fff;font-weight:500;font-size:14px;text-decoration:none;white-space:nowrap}
+.me .btn:hover{background:#E8502B}
+.foot{text-align:center;font-size:12.5px;color:var(--ink-3);padding-top:10px}
+@media (max-width:640px){.main{padding:10px 10px 40px;border-radius:16px 16px 0 0}.art{padding:22px 18px 28px}.body{font-size:17px}.me{flex-wrap:wrap}.me .btn{margin-left:0;width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../"><i>MS</i>Mariia Shutiak</a></header>
+<main class="main"><div class="wrap">
+  <article class="panel">
+    <div class="crumb"><a href="../">← Blog</a><span>24 December 2026 · 4 min read</span></div>
+    <div class="art">
+      <h1>The report HubSpot can’t build: a weekly ticket backlog</h1>
+      <p class="lede">A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.</p>
+      <div class="body">
+<p class="note">From a Service Hub rollout for a luxury cruise line, where I was Lead HubSpot Architect at DataArt in 2025–2026. Names, record IDs and figures are left out on purpose.</p>
+
+<h2>The ask</h2>
+<p>The guest-relations team wanted the chart every support lead keeps in a spreadsheet: for each week, how many tickets came in, how many were closed, and how many were still open on Friday at 7 pm. Three lines, one picture, no export.</p>
+<p>The first two lines are easy. The third is where HubSpot reporting stops.</p>
+
+<h2>Why the backlog line is hard</h2>
+<p><strong>A report reads today’s value.</strong> The custom report builder works on the current value of a property. Each ticket keeps its own property history, but a report does not query it, so it cannot tell you what the status was last Friday.</p>
+<p><strong>One date per chart.</strong> The X-axis takes one date property: Create date or Close date, not both. “Opened per week” and “closed per week” are two reports, and “open at the end of the week” is neither of them.</p>
+<p><strong>Reopening erases the close.</strong> HubSpot’s own definition of the Close date property says it: “When a user moves a ticket from a closed status back to an open status, the value is cleared.” A ticket that was closed on Tuesday and reopened on Thursday disappears from last week’s “closed” count. <em>Last closed date</em> keeps a value, but it is the latest close, not the one your chart was counting.</p>
+
+<h2>What we tried and dropped</h2>
+<ul>
+<li>A custom object for weekly snapshots, filled on a schedule.</li>
+<li>Three separate reports side by side, one per line.</li>
+<li>A dataset with a formula for the running difference.</li>
+</ul>
+<p>We dropped all three. Each of them answered part of the question, and the team had asked for one chart they could read on Friday without explanation.</p>
+
+<h2>What stayed</h2>
+<p>We stopped trying to make the ticket report remember the past and started recording it ourselves.</p>
+<ol>
+<li>A ticket property that records the transition: <em>opened</em>, <em>closed</em>, <em>reopened</em>.</li>
+<li><strong>Track changes</strong> switched on for that property, so every write becomes a property change event with its own timestamp.</li>
+<li>Three workflows that write it: one when the ticket is created, one when it moves to a closed status, one when it moves back to an open status.</li>
+</ol>
+<p>The chart is then built on the events, not on the tickets. Events have their own date, so opened and closed per week sit on one X-axis, a reopen is a line of its own instead of an erased close, and the Friday backlog is counted from those same events.</p>
+<p>The catch we lived with: history started on the day we switched tracking on. Everything before that stayed in the spreadsheet.</p>
+
+<h2>What changed since</h2>
+<p>HubSpot’s current documentation on property change events, updated in December 2026, says you can now include historical changes from before the event was created: you pick a time window when you create the event, HubSpot processes the past changes and they show up in reports within about a day. Three limits worth knowing before you rely on it:</p>
+<ul>
+<li>Property change events are an <strong>Enterprise</strong> feature, on any hub.</li>
+<li>Up to <strong>25</strong> property change events per account.</li>
+<li>Every tracked change counts toward the account’s event occurrence limit of 30 million a month, and backfilled history counts too. A property that changes on every ticket, like status, eats into it fast.</li>
+</ul>
+
+<h2>Other report limits we met on the way</h2>
+<ul>
+<li>A pivot table takes at most <strong>four rows and four columns</strong>.</li>
+<li>A report takes up to <strong>five data sources</strong>, and the connecting sources HubSpot adds by itself count toward the five.</li>
+<li><strong>Show today</strong> exists only for line and area charts, and only for the current day. There is no setting to hide a zero or an empty point, so a week with no closed tickets draws a dip.</li>
+</ul>
+
+<h2>If I were starting this portal again</h2>
+<ul>
+<li>Write down the three or four questions the team will ask on Friday before building a single report. Each question needs its own date on the X-axis.</li>
+<li>Switch on change tracking for ticket status on day one, backfill or not. History you did not record cannot be reported later.</li>
+<li>Give “reopened” its own workflow and its own event. Otherwise it is an erased close and a wrong chart.</li>
+<li>Keep the spreadsheet for one more month and compare. A report nobody trusts gets exported anyway.</li>
+</ul>
+<p>Sources: HubSpot Knowledge Base, <a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot’s default ticket properties</a>, <a href="https://knowledge.hubspot.com/reports/create-a-property-change-event">Create a property change event</a>, <a href="https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder">Create reports with the custom report builder</a> and <a href="https://knowledge.hubspot.com/reports/understand-the-custom-report-builder">Understand the custom report builder</a>, all read on 24 December 2026.</p>
+      </div>
+    </div>
+  </article>
+  <aside class="panel me">
+    <div class="av"><img src="../../mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
+    <div><b>Mariia Shutiak</b><span>HubSpot consultant &amp; developer since 2017. Hourly or a fixed project, on Upwork or under a direct contract.</span></div>
+    <a class="btn" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a 30-min call →</a>
+  </aside>
+  <div class="foot">© 2026 Mariia Shutiak · Not affiliated with HubSpot, Inc.</div>
+</div></main>
+</body>
+</html>

@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "slug": "weekly-ticket-backlog-report-hubspot",
+  "title": "The report HubSpot can’t build: a weekly ticket backlog",
+  "date": "24 December 2026",
+  "iso": "2026-12-24",
+  "read": "4 min read",
+  "summary": "A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows."
+ }
+]

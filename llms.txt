@@ -21,3 +21,6 @@
 - LinkedIn: https://www.linkedin.com/in/mary-berezhna/
 - GitHub: https://github.com/maryberezhna
 - HubSpot Marketplace modules: Tabbed Class Tier Cards, Interactive Calculator, Client Review Slider.
+
+## Blog
+- The report HubSpot can’t build: a weekly ticket backlog: https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/
