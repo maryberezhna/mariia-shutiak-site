@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The report HubSpot can’t build: a weekly ticket backlog — Mariia Shutiak</title>
-<meta name="description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
+<meta name="description" content="A support team asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two lines by itself. The third one took three dropped attempts and a change of mind about what a report can remember.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
 <meta property="og:title" content="The report HubSpot can’t build: a weekly ticket backlog — Mariia Shutiak">
-<meta property="og:description" content="A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.">
+<meta property="og:description" content="A support team asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two lines by itself. The third one took three dropped attempts and a change of mind about what a report can remember.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/">
 <meta property="og:image" content="https://maryberezhna.github.io/mariia-shutiak-site/mariia.png">
 <link rel="icon" href="https://maryberezhna.github.io/mariia-shutiak-site/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="https://maryberezhna.github.io/mariia-shutiak-site/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The report HubSpot can’t build: a weekly ticket backlog", "description": "A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "url": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "mainEntityOfPage": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "image": "https://maryberezhna.github.io/mariia-shutiak-site/mariia.png", "author": {"@type": "Person", "@id": "https://maryberezhna.github.io/mariia-shutiak-site/#mariia", "name": "Mariia Shutiak", "url": "https://maryberezhna.github.io/mariia-shutiak-site/"}, "publisher": {"@type": "Person", "name": "Mariia Shutiak"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The report HubSpot can’t build: a weekly ticket backlog", "description": "A support team asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two lines by itself. The third one took three dropped attempts and a change of mind about what a report can remember.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "url": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "mainEntityOfPage": "https://maryberezhna.github.io/mariia-shutiak-site/blog/weekly-ticket-backlog-report-hubspot/", "image": "https://maryberezhna.github.io/mariia-shutiak-site/mariia.png", "author": {"@type": "Person", "@id": "https://maryberezhna.github.io/mariia-shutiak-site/#mariia", "name": "Mariia Shutiak", "url": "https://maryberezhna.github.io/mariia-shutiak-site/"}, "publisher": {"@type": "Person", "name": "Mariia Shutiak"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -57,61 +57,47 @@
 
       <div class="col-c">
         <article class="panel">
-          <div class="crumb2"><a href="../">← Blog</a><span>24 December 2026 · 4 min read</span></div>
+          <div class="crumb2"><a href="../">← Blog</a><span>24 December 2026 · 5 min read</span></div>
           <div class="art">
             <h1>The report HubSpot can’t build: a weekly ticket backlog</h1>
-            <p class="lede">A support lead asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two out of the box. The third one took three dropped attempts, one tracked property and three workflows.</p>
+            <p class="lede">A support team asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two lines by itself. The third one took three dropped attempts and a change of mind about what a report can remember.</p>
             <div class="body">
 <p class="note">From a Service Hub rollout for a luxury cruise line, where I was Lead HubSpot Architect at DataArt in 2025–2026. Names, record IDs and figures are left out on purpose.</p>
 
-<h2>The ask</h2>
-<p>The guest-relations team wanted the chart every support lead keeps in a spreadsheet: for each week, how many tickets came in, how many were closed, and how many were still open on Friday at 7 pm. Three lines, one picture, no export.</p>
-<p>The first two lines are easy. The third is where HubSpot reporting stops.</p>
+<h2>What the team asked for</h2>
+<p>Every support manager I have worked with keeps the same spreadsheet. One row per week: how many tickets came in, how many were closed, how many were still open on Friday evening. The guest-relations team wanted that spreadsheet as a HubSpot dashboard, so that nobody had to export anything at 7 pm on a Friday.</p>
+<p>It sounded like a half-day task. Two of the three lines are standard reports. The third one, tickets still open at the end of each week, is the one HubSpot cannot draw, and understanding why took longer than building the workaround.</p>
 
-<h2>Why the backlog line is hard</h2>
-<p><strong>A report reads today’s value.</strong> The custom report builder works on the current value of a property. Each ticket keeps its own property history, but a report does not query it, so it cannot tell you what the status was last Friday.</p>
-<p><strong>One date per chart.</strong> The X-axis takes one date property: Create date or Close date, not both. “Opened per week” and “closed per week” are two reports, and “open at the end of the week” is neither of them.</p>
-<p><strong>Reopening erases the close.</strong> HubSpot’s own definition of the Close date property says it: “When a user moves a ticket from a closed status back to an open status, the value is cleared.” A ticket that was closed on Tuesday and reopened on Thursday disappears from last week’s “closed” count. <em>Last closed date</em> keeps a value, but it is the latest close, not the one your chart was counting.</p>
+<h2>Why “open on Friday” is not a report</h2>
+<p>A HubSpot report looks at the value a property has right now. Every ticket keeps a history of its status changes, and you can read that history on the record, but the report builder does not query it. Ask it how many tickets were open last Friday and it can only tell you how many are open today.</p>
+<p>The second problem is the X-axis. A chart gets one date property. You can plot tickets by their create date or by their close date, not both. So “opened per week” and “closed per week” are two separate reports, and “open at the end of the week” is neither of them.</p>
+<p>The third problem surprised the team the most. When someone reopens a closed ticket, HubSpot clears its close date. The property definition says so in one sentence: “When a user moves a ticket from a closed status back to an open status, the value is cleared.” A ticket closed on Tuesday and reopened on Thursday vanishes from last week’s closed count, as if it had never been closed. There is a separate <em>Last closed date</em>, but it only remembers the latest close.</p>
+<p>Put together, the chart asks for a memory that the ticket object does not have.</p>
 
-<h2>What we tried and dropped</h2>
+<h2>Three attempts that did not survive</h2>
+<p>The first idea was a custom object: one record per week, filled by a scheduled workflow with the three counts. The second was three separate reports placed side by side, one per line. The third was a dataset with a formula that computed the running difference between opened and closed tickets.</p>
+<p>Each of them could be made to show numbers. None of them gave the team the one picture they had asked for, a chart you can read on a Friday without somebody explaining it, so all three were dropped.</p>
+
+<h2>What we built instead</h2>
+<p>The fix was to stop asking the ticket to remember its past and to write the past down as it happens.</p>
+<p>I added one ticket property whose only job is to record a transition, and switched on <strong>Track changes</strong> for it. With tracking on, every write to that property becomes a property change event with its own timestamp, and events are something HubSpot can chart.</p>
+<p>Three workflows write to it. One runs when a ticket is created and records <em>opened</em>. One runs when a ticket moves to a closed status and records <em>closed</em>. The third runs every Friday at 7 pm and records <em>open</em> on every ticket that is still open at that moment. That third workflow is the whole trick: it takes the snapshot that the report builder cannot take for itself.</p>
+<p>The dashboard is then built on the events, not on the tickets. Events carry their own date, so all three lines share one X-axis. A close recorded on Tuesday stays recorded even if the ticket is reopened on Thursday, because the event already exists. And the Friday backlog is simply the number of <em>open</em> events written that week.</p>
+<p>The price was history. Tracking started on the day we switched it on, and everything before that date stayed in the spreadsheet.</p>
+
+<h2>A smaller version of the same question</h2>
+<p>The same team also wanted to see how many tickets were open at the start of each day over the past month. That one did not need events. A report of tickets created in the last 30 days, with a formula field that marks each ticket as open or closed and a cumulative line, gave a picture good enough to act on. It is worth trying the cheap version first: not every “open as of” question needs a snapshot workflow.</p>
+
+<h2>What has changed since</h2>
+<p>HubSpot’s documentation on property change events, updated in December 2026, now says you can include historical changes from before the event was created. You choose a time window when you create the event, HubSpot processes the past changes, and they appear in reports within about a day. If I set this up today, the months of spreadsheet history would come along.</p>
+<p>Three limits still apply. Property change events are an Enterprise feature. An account can have at most 25 of them. And every tracked change counts toward the account’s limit of 30 million event occurrences a month, backfilled history included, so a property that changes on every ticket uses that budget quickly.</p>
+
+<h2>If you are about to build this</h2>
 <ul>
-<li>A custom object for weekly snapshots, filled on a schedule.</li>
-<li>Three separate reports side by side, one per line.</li>
-<li>A dataset with a formula for the running difference.</li>
-</ul>
-<p>We dropped all three. Each of them answered part of the question, and the team had asked for one chart they could read on Friday without explanation.</p>
-
-<h2>What stayed</h2>
-<p>We stopped trying to make the ticket report remember the past and started recording it ourselves.</p>
-<ol>
-<li>A ticket property that records the transition: <em>opened</em>, <em>closed</em>, <em>reopened</em>.</li>
-<li><strong>Track changes</strong> switched on for that property, so every write becomes a property change event with its own timestamp.</li>
-<li>Three workflows that write it: one when the ticket is created, one when it moves to a closed status, one when it moves back to an open status.</li>
-</ol>
-<p>The chart is then built on the events, not on the tickets. Events have their own date, so opened and closed per week sit on one X-axis, a reopen is a line of its own instead of an erased close, and the Friday backlog is counted from those same events.</p>
-<p>The catch we lived with: history started on the day we switched tracking on. Everything before that stayed in the spreadsheet.</p>
-
-<h2>What changed since</h2>
-<p>HubSpot’s current documentation on property change events, updated in December 2026, says you can now include historical changes from before the event was created: you pick a time window when you create the event, HubSpot processes the past changes and they show up in reports within about a day. Three limits worth knowing before you rely on it:</p>
-<ul>
-<li>Property change events are an <strong>Enterprise</strong> feature, on any hub.</li>
-<li>Up to <strong>25</strong> property change events per account.</li>
-<li>Every tracked change counts toward the account’s event occurrence limit of 30 million a month, and backfilled history counts too. A property that changes on every ticket, like status, eats into it fast.</li>
-</ul>
-
-<h2>Other report limits we met on the way</h2>
-<ul>
-<li>A pivot table takes at most <strong>four rows and four columns</strong>.</li>
-<li>A report takes up to <strong>five data sources</strong>, and the connecting sources HubSpot adds by itself count toward the five.</li>
-<li><strong>Show today</strong> exists only for line and area charts, and only for the current day. There is no setting to hide a zero or an empty point, so a week with no closed tickets draws a dip.</li>
-</ul>
-
-<h2>If I were starting this portal again</h2>
-<ul>
-<li>Write down the three or four questions the team will ask on Friday before building a single report. Each question needs its own date on the X-axis.</li>
-<li>Switch on change tracking for ticket status on day one, backfill or not. History you did not record cannot be reported later.</li>
-<li>Give “reopened” its own workflow and its own event. Otherwise it is an erased close and a wrong chart.</li>
-<li>Keep the spreadsheet for one more month and compare. A report nobody trusts gets exported anyway.</li>
+<li>Write down the questions the team will ask on Friday before you build a single report. Each question needs its own date on the X-axis, and some of them need a snapshot.</li>
+<li>Switch on change tracking for ticket status early. Backfill now exists, but history you recorded yourself needs no explanation.</li>
+<li>Test the reopened ticket on its own. It is the case that erases a close date, and the one nobody thinks about until the numbers are off.</li>
+<li>Keep the old spreadsheet for one more month and compare. A chart nobody trusts gets exported anyway.</li>
 </ul>
 <p>Sources: HubSpot Knowledge Base, <a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot’s default ticket properties</a>, <a href="https://knowledge.hubspot.com/reports/create-a-property-change-event">Create a property change event</a>, <a href="https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder">Create reports with the custom report builder</a> and <a href="https://knowledge.hubspot.com/reports/understand-the-custom-report-builder">Understand the custom report builder</a>, all read on 24 December 2026.</p>
             </div>
