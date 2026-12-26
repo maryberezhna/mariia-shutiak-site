@@ -14,10 +14,9 @@ REVIEWS=[('She understands how things connect, spots what&#x27;s missing, and co
 def left(rel):
     return f'''      <div class="col-l">
         <section class="panel idc">
-          <details class="menu"><summary>Actions ▾</summary><div class="menu-l"><a href="mailto:{MAIL}">Send email</a><a href="{LI}" {EXT}>Open LinkedIn</a><a href="{GH}" {EXT}>Open GitHub</a><a href="{UP}" {EXT}>Open Upwork profile</a><a href="{rel}">Open profile page</a></div></details>
           <div class="who">
             <div class="av"><img src="{rel}mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
-            <div><a href="{rel}" style="text-decoration:none;color:inherit"><h1 style="font-size:22px;font-weight:500;line-height:1.2">Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:{MAIL}">{MAIL}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
+            <div><a href="{rel}" style="text-decoration:none;color:inherit"><h1>Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:{MAIL}">{MAIL}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
           </div>
           <div class="acts">
             <a class="act" href="mailto:{MAIL}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email</a>
@@ -87,7 +86,7 @@ def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, curren
 <link rel="stylesheet" href="{rel}site.css">
 </head>
 <body class="blog">
-<header class="top"><a class="logo" href="{rel}"><i>MS</i>Mariia Shutiak</a></header>
+<header class="top"><a class="logo" href="{rel}"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="{rel}blog/">Blog</a><a class="t" href="{rel}cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv>Export CV</a></header>
 <div class="shell">
   <main class="main">
     <div class="rec">
@@ -106,10 +105,8 @@ def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, curren
 (()=>{{
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   if(matchMedia('(max-width:900px)').matches){{$$('.col-l details.key,.col-r details').forEach(d=>d.open=false)}}
-{js_more}  document.addEventListener('click',e=>{{const m=$('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false}});
-  const bar=$('.mcta'),main=$('.cta-main');
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(main);
-}})();
+  const cl=$('.col-l'),stick=()=>{{cl.style.top=Math.min(22,innerHeight-cl.offsetHeight-16)+'px'}};stick();addEventListener('resize',stick);if('ResizeObserver' in window)new ResizeObserver(stick).observe(cl);
+{js_more}}})();
 </script>
 </body>
 </html>

@@ -22,16 +22,15 @@
 <link rel="stylesheet" href="../../site.css">
 </head>
 <body class="blog">
-<header class="top"><a class="logo" href="../../"><i>MS</i>Mariia Shutiak</a></header>
+<header class="top"><a class="logo" href="../../"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="../../blog/">Blog</a><a class="t" href="../../cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv>Export CV</a></header>
 <div class="shell">
   <main class="main">
     <div class="rec">
       <div class="col-l">
         <section class="panel idc">
-          <details class="menu"><summary>Actions ▾</summary><div class="menu-l"><a href="mailto:maryberezhna@gmail.com">Send email</a><a href="https://www.linkedin.com/in/mary-berezhna/" target="_blank" rel="me noopener">Open LinkedIn</a><a href="https://github.com/maryberezhna" target="_blank" rel="me noopener">Open GitHub</a><a href="https://www.upwork.com/freelancers/~017b0007e3aa6b8979" target="_blank" rel="me noopener">Open Upwork profile</a><a href="../../">Open profile page</a></div></details>
           <div class="who">
             <div class="av"><img src="../../mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
-            <div><a href="../../" style="text-decoration:none;color:inherit"><h1 style="font-size:22px;font-weight:500;line-height:1.2">Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:maryberezhna@gmail.com">maryberezhna@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
+            <div><a href="../../" style="text-decoration:none;color:inherit"><h1>Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:maryberezhna@gmail.com">maryberezhna@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
           </div>
           <div class="acts">
             <a class="act" href="mailto:maryberezhna@gmail.com"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email</a>
@@ -132,10 +131,8 @@
 (()=>{
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   if(matchMedia('(max-width:900px)').matches){$$('.col-l details.key,.col-r details').forEach(d=>d.open=false)}
+  const cl=$('.col-l'),stick=()=>{cl.style.top=Math.min(22,innerHeight-cl.offsetHeight-16)+'px'};stick();addEventListener('resize',stick);if('ResizeObserver' in window)new ResizeObserver(stick).observe(cl);
   fetch('../posts.json').then(r=>r.ok?r.json():[]).then(ps=>{ps=(Array.isArray(ps)?ps:[]).filter(p=>p.slug!=='weekly-ticket-backlog-report-hubspot').slice(0,3);if(!ps.length)return;const l=$('#more-list');ps.forEach(p=>{const a=document.createElement('a');a.className='bl';a.href='../../blog/'+p.slug+'/';const b=document.createElement('b');b.textContent=p.title;const sp=document.createElement('span');sp.textContent=p.date+(p.read?' · '+p.read:'');a.append(b,sp);l.append(a)});$$('[data-more]').forEach(e=>e.hidden=false)}).catch(()=>{});
-  document.addEventListener('click',e=>{const m=$('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false});
-  const bar=$('.mcta'),main=$('.cta-main');
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(main);
 })();
 </script>
 </body>
