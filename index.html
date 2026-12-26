@@ -253,7 +253,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top"><a class="logo" href="#"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="blog/" data-blog hidden>Blog</a><a class="t" href="cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden>Export CV</a></header>
+<header class="top"><a class="logo" href="#"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="blog/">Blog</a><a class="t" href="cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden>Export CV</a></header>
 <div class="shell">
   <main class="main">
     <div class="rec">
@@ -292,7 +292,7 @@
       </div>
 
       <div class="col-c">
-        <div class="ctabs" role="tablist"><button class="on" data-t="ov">Catch-up</button><button data-t="pr">Activities <span class="cnt">9</span></button><button data-t="wf">Workflows <span class="cnt">8</span></button></div>
+        <div class="ctabs" role="tablist"><button class="on" data-t="ov">Catch-up</button><button data-t="pr">Activities <span class="cnt">9</span></button><button data-t="wf">Workflows <span class="cnt">8</span></button><button data-t="bl">Blog <span class="cnt">1</span></button></div>
         <div class="pane" data-t="ov">
           <section class="panel hero">
             <p class="hello"><span id="greet">Hello</span>, I'm Mariia.</p>
@@ -450,6 +450,9 @@
             <div class="ctabar" id="hire"><div><b>Hourly or a fixed project</b><span>Audits, fixes and ongoing work by the hour; one scoped deliverable at a fixed price. On Upwork or under a direct contract, documented so your team runs it without me.</span></div><a class="btn btn-primary" href="https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911">Book a call</a></div>
           </section>
         </div>
+        <div class="pane" data-t="bl" hidden>
+          <section class="panel blk"><div class="blk-h"><h2>Blog</h2><p>What the platform does not do, what we built instead, and what I would do on day one.</p></div><div class="list"><!--blog-pane--><a class="post" href="blog/weekly-ticket-backlog-report-hubspot/"><h2>The report HubSpot can’t build: a weekly ticket backlog</h2><p>A support team asked for one chart: tickets opened, tickets closed and tickets still open at the end of each week. HubSpot draws the first two lines by itself. The third one took three dropped attempts and a change of mind about what a report can remember.</p><span>24 December 2026 · 4 min read</span></a><!--/blog-pane--></div></section>
+        </div>
       </div>
 
       <div class="col-r">
@@ -464,8 +467,8 @@
 <a class="as-row" href="https://ecosystem.hubspot.com/marketplace/modules/client-review-slider-module-by--hub" target="_blank" rel="me noopener"><b class="lk">Client Review Slider</b><span>Review cards with a quote, star rating, name, role and avatar. Add, reorder or remove reviews in the Content tab, no code.</span></a>
         </details>
         <div class="as-stack">
-        <details class="panel as" open id="blog" data-blog hidden><summary><h2>Blog</h2></summary>
-          <div id="blog-list"></div>
+        <details class="panel as" open><summary><h2>Blog</h2></summary>
+          <!--blog-card--><a class="bl" href="blog/weekly-ticket-backlog-report-hubspot/"><b>The report HubSpot can’t build: a weekly ticket backlog</b><span>24 December 2026 · 4 min read</span></a><!--/blog-card-->
           <a class="lnk" href="blog/" style="display:inline-block;text-decoration:none">All posts</a>
         </details>
         <details class="panel as" open data-cv hidden><summary><h2>Attachments (1)</h2></summary>
@@ -486,8 +489,7 @@
   const h=new Date().getHours();$('#greet').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   if(matchMedia('(max-width:900px)').matches){$$('.col-l details.key,.col-r details').forEach(d=>d.open=false)}
   fetch('cv.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$$('[data-cv]').forEach(e=>e.hidden=false)}).catch(()=>{});
-  fetch('blog/posts.json').then(r=>r.ok?r.json():[]).then(posts=>{if(!Array.isArray(posts)||!posts.length)return;const l=$('#blog-list');posts.slice(0,3).forEach(p=>{const a=document.createElement('a');a.className='bl';a.href='blog/'+p.slug+'/';const b=document.createElement('b');b.textContent=p.title;const sp=document.createElement('span');sp.textContent=p.date+(p.read?' · '+p.read:'');a.append(b,sp);l.append(a)});$$('[data-blog]').forEach(e=>e.hidden=false)}).catch(()=>{});
-  const panes=$$('.pane'),ct=$$('.ctabs button'),tabOf={overview:'ov',activities:'pr',workflows:'wf',hire:'wf',reviews:'ov',faq:'ov'},hashOf={ov:'overview',pr:'activities',wf:'workflows'};
+  const panes=$$('.pane'),ct=$$('.ctabs button'),tabOf={overview:'ov',activities:'pr',workflows:'wf',hire:'wf',reviews:'ov',faq:'ov',blog:'bl'},hashOf={ov:'overview',pr:'activities',wf:'workflows',bl:'blog'};
   const showTab=t=>{ct.forEach(b=>b.classList.toggle('on',b.dataset.t===t));panes.forEach(p=>p.hidden=p.dataset.t!==t)};
   ct.forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);history.replaceState(null,'','#'+hashOf[b.dataset.t])}));
   const rm=$('#rev-more'),revAll=open=>{$$('.revs .rev').forEach((r,i)=>r.hidden=!open&&i>1);rm.setAttribute('aria-expanded',String(open));rm.textContent=open?'Show fewer':'All 6 reviews\u00a0→'};

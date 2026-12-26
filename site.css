@@ -327,3 +327,54 @@ details>summary::-webkit-details-marker{display:none}
   .wbc>.wbl{align-self:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* blog in the record frame, ported to the lighter record 01.01.2027: same columns and tabs as the home page */
+.ctabs a{border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 0 14px;font-size:16px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.ctabs a:hover{color:var(--ink)}
+.ctabs a.on{color:var(--ink);font-weight:500;border-color:var(--accent)}
+.bl.on b{color:var(--ink)}
+.blk .list .post:last-child{border-bottom:0}
+.post-page{margin-top:36px}
+.post-page .crumb2{border-bottom:0;padding:0}
+.post-page .art{padding-top:22px}
+.post-page .bh{padding-top:22px}
+/* the article runs the full column; prose keeps its reading width, blocks use the whole width */
+.post-page .body{max-width:none}
+.post-page .body>:is(p,ul,ol,h2,h3,blockquote,pre){max-width:62ch}
+.body h2 small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.body .bq{font-size:18px;padding:2px 0 2px 18px;border-left:3px solid var(--accent);color:var(--ink-2)}
+.body .src{font-family:var(--ui);font-size:14px;line-height:1.55;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px;margin-top:28px;max-width:none}
+.body .src a{color:var(--ink-2)}
+.tldr,.iss3,.drop3,.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 1.4em;font-family:var(--ui)}
+.tldr{margin-bottom:28px}
+.tldr>div{background:var(--soft);border-radius:16px;padding:18px 20px}
+.tldr .k,.drop3 em{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.tldr>div:nth-child(2) .k{color:#B23A17}.tldr>div:last-child .k{color:#00795A}
+.tldr p,.isc p,.drop3 span,.stat3 span{display:block;margin:0;font-weight:300;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.isc{background:var(--accent-soft);border-radius:16px;padding:18px 20px}
+.isc h3{display:flex;gap:8px;align-items:flex-start;font-family:var(--ui);font-size:16px;font-weight:500;margin:0 0 8px;color:var(--ink)}
+.isc h3::before{content:"!";flex:0 0 auto;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#C2410C;color:#fff;font-size:11px;font-weight:700;margin-top:3px}
+.isc q{font-style:italic}
+.drop3>div{border:1px dashed var(--line-2);border-radius:16px;padding:18px 20px}
+.drop3 em{color:#B23A17}
+.drop3 s{display:block;font-weight:500;font-size:16.5px;color:var(--ink-2);text-decoration-color:#C2410C;text-decoration-thickness:2px;margin-bottom:6px}
+.stat3>div{border-top:2px solid var(--ink);padding-top:14px}
+.stat3 b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
+.body ul.check{list-style:none;padding:0}
+.check li{position:relative;padding-left:32px;margin:12px 0}
+.check li::before{content:"✓";position:absolute;left:0;top:4px;width:21px;height:21px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-family:var(--ui);font-weight:700;font-size:12px;display:grid;place-items:center}
+.art-canvas{border-radius:16px;margin:0 0 1.4em;padding:24px 16px 28px;font-family:var(--ui)}
+.art-canvas .wcol{max-width:none}
+.art-canvas .wsplit{padding-top:0;gap:14px}
+.art-canvas .wsplit::before,.art-canvas .wbc::before,.art-canvas .wbl::before{display:none}
+.art-canvas .wbc{min-width:0}.art-canvas .wbl{margin-bottom:8px}
+.wmerge{width:66%;height:22px;border:2px solid #99AFC4;border-top:0;border-radius:0 0 10px 10px}
+.art-canvas .wmerge{width:66%}.art-canvas .wl{height:22px}
+.post-page{container-type:inline-size}
+@container (max-width:640px){
+  .tldr,.iss3,.drop3,.stat3{grid-template-columns:1fr}
+  .art-canvas .wsplit{flex-direction:column;align-items:stretch;gap:14px}
+  .art-canvas .wbc{align-items:center}
+  .art-canvas .wmerge{display:none}
+}
+@media (max-width:640px){.ctabs a{font-size:15px}.ctabs .cnt{display:none}}

@@ -1,38 +1,60 @@
+<div class="tldr">
+ <div><span class="k">The ask</span><p>One chart per week: tickets opened, closed, and still open on Friday at 7 pm.</p></div>
+ <div><span class="k">The catch</span><p>A report only sees today’s values, takes one date per chart, and a reopened ticket loses its close date.</p></div>
+ <div><span class="k">The fix</span><p>One tracked property, three workflows, and a chart built on events instead of tickets.</p></div>
+</div>
 <p class="note">From a Service Hub rollout for a luxury cruise line, where I was Lead HubSpot Architect at DataArt in 2025–2026. Names, record IDs and figures are left out on purpose.</p>
 
-<h2>What the team asked for</h2>
+<h2 id="ask"><small>01</small>What the team asked for</h2>
 <p>Every support manager I have worked with keeps the same spreadsheet. One row per week: how many tickets came in, how many were closed, how many were still open on Friday evening. The guest-relations team wanted that spreadsheet as a HubSpot dashboard, so that nobody had to export anything at 7 pm on a Friday.</p>
 <p>It sounded like a half-day task. Two of the three lines are standard reports. The third one, tickets still open at the end of each week, is the one HubSpot cannot draw, and understanding why took longer than building the workaround.</p>
 
-<h2>Why “open on Friday” is not a report</h2>
-<p>A HubSpot report looks at the value a property has right now. Every ticket keeps a history of its status changes, and you can read that history on the record, but the report builder does not query it. Ask it how many tickets were open last Friday and it can only tell you how many are open today.</p>
-<p>The second problem is the X-axis. A chart gets one date property. You can plot tickets by their create date or by their close date, not both. So “opened per week” and “closed per week” are two separate reports, and “open at the end of the week” is neither of them.</p>
-<p>The third problem surprised the team the most. When someone reopens a closed ticket, HubSpot clears its close date. The property definition says so in one sentence: “When a user moves a ticket from a closed status back to an open status, the value is cleared.” A ticket closed on Tuesday and reopened on Thursday vanishes from last week’s closed count, as if it had never been closed. There is a separate <em>Last closed date</em>, but it only remembers the latest close.</p>
-<p>Put together, the chart asks for a memory that the ticket object does not have.</p>
+<h2 id="why"><small>02</small>Why “open on Friday” is not a report</h2>
+<div class="iss3">
+ <div class="isc"><h3>A report reads today’s value</h3><p>Every ticket keeps a history of its status changes, but the report builder does not query it. Ask how many tickets were open last Friday and it answers how many are open today.</p></div>
+ <div class="isc"><h3>One date per chart</h3><p>The X-axis takes one date property: create date or close date, not both. “Opened per week” and “closed per week” are two reports; “open at the end of the week” is neither.</p></div>
+ <div class="isc"><h3>Reopening erases the close</h3><p>HubSpot’s own definition of Close date: <q>When a user moves a ticket from a closed status back to an open status, the value is cleared.</q> A ticket closed on Tuesday and reopened on Thursday vanishes from last week’s closed count.</p></div>
+</div>
+<p>There is a separate <em>Last closed date</em>, but it only remembers the latest close. Put together, the chart asks for a memory that the ticket object does not have.</p>
 
-<h2>Three attempts that did not survive</h2>
-<p>The first idea was a custom object: one record per week, filled by a scheduled workflow with the three counts. The second was three separate reports placed side by side, one per line. The third was a dataset with a formula that computed the running difference between opened and closed tickets.</p>
-<p>Each of them could be made to show numbers. None of them gave the team the one picture they had asked for, a chart you can read on a Friday without somebody explaining it, so all three were dropped.</p>
+<h2 id="tried"><small>03</small>Three attempts that did not survive</h2>
+<div class="drop3">
+ <div><em>Dropped</em><s>Custom object</s><span>One record per week, filled by a scheduled workflow with the three counts.</span></div>
+ <div><em>Dropped</em><s>Three reports</s><span>Placed side by side on the dashboard, one per line.</span></div>
+ <div><em>Dropped</em><s>Dataset formula</s><span>A running difference between opened and closed tickets.</span></div>
+</div>
+<p>Each of them could be made to show numbers. None of them gave the team the one picture they had asked for, a chart you can read on a Friday without somebody explaining it.</p>
 
-<h2>What we built instead</h2>
-<p>The fix was to stop asking the ticket to remember its past and to write the past down as it happens.</p>
-<p>I added one ticket property whose only job is to record a transition, and switched on <strong>Track changes</strong> for it. With tracking on, every write to that property becomes a property change event with its own timestamp, and events are something HubSpot can chart.</p>
-<p>Three workflows write to it. One runs when a ticket is created and records <em>opened</em>. One runs when a ticket moves to a closed status and records <em>closed</em>. The third runs every Friday at 7 pm and records <em>open</em> on every ticket that is still open at that moment. That third workflow is the whole trick: it takes the snapshot that the report builder cannot take for itself.</p>
-<p>The dashboard is then built on the events, not on the tickets. Events carry their own date, so all three lines share one X-axis. A close recorded on Tuesday stays recorded even if the ticket is reopened on Thursday, because the event already exists. And the Friday backlog is simply the number of <em>open</em> events written that week.</p>
-<p>The price was history. Tracking started on the day we switched it on, and everything before that date stayed in the spreadsheet.</p>
+<h2 id="built"><small>04</small>What we built instead</h2>
+<p>The fix was to stop asking the ticket to remember its past and to write the past down as it happens. One ticket property records a transition, <strong>Track changes</strong> is switched on for it, and three workflows write to it.</p>
+<div class="canvas2 art-canvas"><div class="wcol">
+ <div class="wsplit">
+  <div class="wbc"><span class="wbl">Workflow 1</span><div class="wc wc-trg"><div class="wc-top">Trigger</div><div class="wc-h"><i class="wi" style="--bg:#FFE9E1;--fg:#E2502C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><div><span class="wc-t">When</span><b class="wc-n">A ticket is created</b></div></div><div class="wc-b">Set <span class="pv">Transition</span> = <b>opened</b></div></div></div>
+  <div class="wbc"><span class="wbl">Workflow 2</span><div class="wc wc-trg"><div class="wc-top">Trigger</div><div class="wc-h"><i class="wi" style="--bg:#FFE9E1;--fg:#E2502C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><div><span class="wc-t">When</span><b class="wc-n">A ticket moves to a closed status</b></div></div><div class="wc-b">Set <span class="pv">Transition</span> = <b>closed</b></div></div></div>
+  <div class="wbc"><span class="wbl">Workflow 3</span><div class="wc wc-trg"><div class="wc-top">Scheduled</div><div class="wc-h"><i class="wi" style="--bg:#F0EBFF;--fg:#6A4FD8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></i><div><span class="wc-t">Every Friday at 7 pm</span><b class="wc-n">Every ticket still open</b></div></div><div class="wc-b">Set <span class="pv">Transition</span> = <b>open</b></div></div></div>
+ </div>
+ <div class="wmerge"></div><div class="wl"></div>
+ <div class="wc"><div class="wc-h"><i class="wi" style="--bg:#E5F5E8;--fg:#2E7D3B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><span class="wc-t">Track changes on <span class="pv">Transition</span></span><b class="wc-n">Every write becomes a property change event</b></div></div><div class="wc-b">The chart is built on the events, with their own dates: three lines, one X-axis.</div></div>
+</div></div>
+<p>The third workflow is the whole trick: it takes the snapshot that the report builder cannot take for itself. A close recorded on Tuesday stays recorded even if the ticket is reopened on Thursday, because the event already exists. And the Friday backlog is simply the number of <em>open</em> events written that week.</p>
+<p class="bq">The price was history. Tracking started on the day we switched it on, and everything before that date stayed in the spreadsheet.</p>
 
-<h2>A smaller version of the same question</h2>
+<h2 id="smaller"><small>05</small>A smaller version of the same question</h2>
 <p>The same team also wanted to see how many tickets were open at the start of each day over the past month. That one did not need events. A report of tickets created in the last 30 days, with a formula field that marks each ticket as open or closed and a cumulative line, gave a picture good enough to act on. It is worth trying the cheap version first: not every “open as of” question needs a snapshot workflow.</p>
 
-<h2>What has changed since</h2>
-<p>HubSpot’s documentation on property change events, updated in December 2026, now says you can include historical changes from before the event was created. You choose a time window when you create the event, HubSpot processes the past changes, and they appear in reports within about a day. If I set this up today, the months of spreadsheet history would come along.</p>
-<p>Three limits still apply. Property change events are an Enterprise feature. An account can have at most 25 of them. And every tracked change counts toward the account’s limit of 30 million event occurrences a month, backfilled history included, so a property that changes on every ticket uses that budget quickly.</p>
+<h2 id="since"><small>06</small>What has changed since</h2>
+<p>HubSpot’s documentation on property change events, updated in December 2026, now says you can include historical changes from before the event was created. You choose a time window when you create the event, HubSpot processes the past changes, and they appear in reports within about a day. If I set this up today, the months of spreadsheet history would come along. Three limits still apply:</p>
+<div class="stat3">
+ <div><b>Enterprise</b><span>Property change events need an Enterprise subscription, on any hub.</span></div>
+ <div><b>25</b><span>property change events per account, at most.</span></div>
+ <div><b>30M</b><span>event occurrences a month across the account; backfilled history counts too.</span></div>
+</div>
 
-<h2>If you are about to build this</h2>
-<ul>
-<li>Write down the questions the team will ask on Friday before you build a single report. Each question needs its own date on the X-axis, and some of them need a snapshot.</li>
-<li>Switch on change tracking for ticket status early. Backfill now exists, but history you recorded yourself needs no explanation.</li>
-<li>Test the reopened ticket on its own. It is the case that erases a close date, and the one nobody thinks about until the numbers are off.</li>
-<li>Keep the old spreadsheet for one more month and compare. A chart nobody trusts gets exported anyway.</li>
+<h2 id="checklist"><small>07</small>If you are about to build this</h2>
+<ul class="check">
+ <li>Write down the questions the team will ask on Friday before you build a single report. Each question needs its own date on the X-axis, and some of them need a snapshot.</li>
+ <li>Switch on change tracking for ticket status early. Backfill now exists, but history you recorded yourself needs no explanation.</li>
+ <li>Test the reopened ticket on its own. It is the case that erases a close date, and the one nobody thinks about until the numbers are off.</li>
+ <li>Keep the old spreadsheet for one more month and compare. A chart nobody trusts gets exported anyway.</li>
 </ul>
-<p>Sources: HubSpot Knowledge Base, <a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot’s default ticket properties</a>, <a href="https://knowledge.hubspot.com/reports/create-a-property-change-event">Create a property change event</a>, <a href="https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder">Create reports with the custom report builder</a> and <a href="https://knowledge.hubspot.com/reports/understand-the-custom-report-builder">Understand the custom report builder</a>, all read on 24 December 2026.</p>
+<p class="src">Sources: HubSpot Knowledge Base, <a href="https://knowledge.hubspot.com/properties/hubspots-default-ticket-properties">HubSpot’s default ticket properties</a>, <a href="https://knowledge.hubspot.com/reports/create-a-property-change-event">Create a property change event</a>, <a href="https://knowledge.hubspot.com/reports/create-reports-with-the-custom-report-builder">Create reports with the custom report builder</a> and <a href="https://knowledge.hubspot.com/reports/understand-the-custom-report-builder">Understand the custom report builder</a>, all read on 24 December 2026.</p>

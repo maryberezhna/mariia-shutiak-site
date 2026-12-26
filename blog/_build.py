@@ -1,67 +1,77 @@
-# Збирає блог: blog/posts.json (метадані) + blog/_src/<slug>.html (тіло) → blog/<slug>/index.html і blog/index.html.
-# Запуск: python3 blog/_build.py   (файли з підкресленням GitHub Pages не публікує)
-import json,os,re
+# Збирає блог у рамці запису контакту. Ліва колонка, вкладки й права колонка беруться з index.html під час збірки,
+# тож головна лишається єдиним джерелом; у самій головній між маркерами <!--blog-…--> оновлюються список постів і лічильник.
+# blog/posts.json (метадані) + blog/_src/<slug>.html (тіло) → blog/<slug>/index.html, blog/index.html, sitemap.xml.
+# Запуск: python3 blog/_build.py            (файли з підкресленням GitHub Pages не публікує)
+#         python3 blog/_build.py --mock DIR  — макет у DIR, без змін у репозиторії
+import json,os,re,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOCK=sys.argv[sys.argv.index('--mock')+1] if '--mock' in sys.argv else None
+BODY_DIR=os.environ.get('BODY_DIR') or f'{ROOT}/blog/_src'
 SITE='https://maryberezhna.github.io/mariia-shutiak-site/'
-MAIL='maryberezhna@gmail.com'; LI='https://www.linkedin.com/in/mary-berezhna/'; GH='https://github.com/maryberezhna'
-UP='https://www.upwork.com/freelancers/~017b0007e3aa6b8979'; CALL='https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911'
-EXT='target="_blank" rel="me noopener"'
-GHSVG='<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>'
-REVIEWS=[('She understands how things connect, spots what&#x27;s missing, and comes up with solutions that actually make work easier.','GlobalLedger, Switzerland'),
- ('Would really recommend Mariia for anyone looking for a HubSpot expert.','CEO, Netto.eco, Norway'),
- ('Maria is wonderful to work with. She is responsive, collaborative, flexible and knowledgeable. I will be using her services again for future projects. Thank you, Mariia.','Nagoya International School, Japan')]
+MAIL='maryberezhna@gmail.com'
+CALL='https://www.upwork.com/services/consultation/development-it-mariia-1794333999071603911'
+HASH={'ov':'overview','pr':'activities','wf':'workflows','bl':'blog'}
+BLOG_LEDE='What the platform does not do, what we built instead, and what I would do on day one.'
 
+def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
+def meta(p): return f'{p["date"]} · {p["read"]}'
+
+posts=json.load(open(f'{ROOT}/blog/posts.json'))
+for p in posts:
+    p['body']=open(f'{BODY_DIR}/{p["slug"]}.html').read().strip('\n')
+    words=len(re.sub(r'<[^>]+>','',p['body']).split()); p['read']=f'{max(1,round(words/200))} min read'
+
+def cards(rel):
+    return ''.join(f'<a class="post" href="{rel}blog/{p["slug"]}/"><h2>{p["title"]}</h2><p>{p["summary"]}</p><span>{meta(p)}</span></a>' for p in posts)
+def card_list(rel,current=None):
+    return ''.join(f'<a class="bl{" on" if p["slug"]==current else ""}" href="{rel}blog/{p["slug"]}/"><b>{p["title"]}</b><span>{meta(p)}</span></a>' for p in posts)
+
+# --- головна: вкладка Blog, її панель і картка праворуч ---
+idx=open(f'{ROOT}/index.html').read()
+n=len(posts)
+tab=f'<button data-t="bl">Blog <span class="cnt">{n}</span></button>'
+if 'data-t="bl"' in idx: idx=re.sub(r'<button data-t="bl">.*?</button>',tab,idx)
+else: idx=re.sub(r'(<div class="ctabs"[^>]*>.*?)</div>',lambda m:m.group(1)+tab+'</div>',idx,count=1)
+pane=f'''        <div class="pane" data-t="bl" hidden>
+          <section class="panel blk"><div class="blk-h"><h2>Blog</h2><p>{BLOG_LEDE}</p></div><div class="list"><!--blog-pane-->{cards("")}<!--/blog-pane--></div></section>
+        </div>
+'''
+if '<!--blog-pane-->' in idx: idx=re.sub(r'<!--blog-pane-->.*?<!--/blog-pane-->',lambda m:f'<!--blog-pane-->{cards("")}<!--/blog-pane-->',idx,flags=re.S)
+else: idx=idx.replace('      </div>\n\n      <div class="col-r">',pane+'      </div>\n\n      <div class="col-r">',1)
+card=f'''<details class="panel as" open><summary><h2>Blog</h2></summary>
+          <!--blog-card-->{card_list("")}<!--/blog-card-->
+          <a class="lnk" href="blog/" style="display:inline-block;text-decoration:none">All posts</a>
+        </details>'''
+if '<!--blog-card-->' in idx: idx=re.sub(r'<!--blog-card-->.*?<!--/blog-card-->',lambda m:f'<!--blog-card-->{card_list("")}<!--/blog-card-->',idx,flags=re.S)
+else: idx=re.sub(r'<details class="panel as" open id="blog" data-blog hidden>.*?</details>',lambda m:card,idx,flags=re.S)
+idx=re.sub(r"  fetch\('blog/posts\.json'\).*?\n",'',idx)
+if "blog:'bl'" not in idx:
+    idx=re.sub(r"(tabOf=\{[^}]*)\}",r"\1,blog:'bl'}",idx,count=1)
+    idx=re.sub(r"(hashOf=\{[^}]*)\}",r"\1,bl:'blog'}",idx,count=1)
+# посилання Blog у шапці більше не чекає на posts.json
+idx=idx.replace('<a class="t" href="blog/" data-blog hidden>Blog</a>','<a class="t" href="blog/">Blog</a>')
+
+# --- рамка для сторінок блогу: з уже оновленої головної ---
+def block(cls):
+    return re.search(rf'      <div class="{cls}">\n.*?\n      </div>\n',idx,re.S).group(0)
+def relink(html,rel):
+    html=re.sub(r'(href|src)="(?!https?:|mailto:|#|//)',rf'\1="{rel}',html)
+    return html.replace('href="#',f'href="{rel}#')
 def left(rel):
-    return f'''      <div class="col-l">
-        <section class="panel idc">
-          <div class="who">
-            <div class="av"><img src="{rel}mariia-avatar.png" alt="Mariia Shutiak" width="240" height="240"></div>
-            <div><a href="{rel}" style="text-decoration:none;color:inherit"><h1>Mariia Shutiak</h1></a><div class="role">HubSpot consultant &amp; developer</div><a class="ml" href="mailto:{MAIL}">{MAIL}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div>
-          </div>
-          <div class="acts">
-            <a class="act" href="mailto:{MAIL}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email</a>
-            <a class="act" href="{LI}" {EXT}><span><b>in</b></span>LinkedIn</a>
-            <a class="act" href="{GH}" {EXT}><span>{GHSVG}</span>GitHub</a>
-            <a class="act" href="{UP}" {EXT}><span><b>Up</b></span>Upwork</a>
-            <a class="act" href="{CALL}" {EXT}><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Book a call</a>
-          </div>
-          <a class="btn btn-primary btn-lg cta-main" href="{CALL}">Book a 30-min call →</a>
-          <p class="cta-note">On Upwork, 30 or 60 minutes · or just <a href="mailto:{MAIL}">email me</a></p>
-        </section>
-        <details class="panel key" open>
-          <summary><h2>Key information</h2></summary>
-          <dl>
-            <div><dt>HubSpot</dt><dd><i class="dot"></i>Since 2017</dd></div>
-            <div><dt>Track record</dt><dd>15 portals · 9 countries</dd></div>
-            <div><dt>Upwork</dt><dd><a href="{UP}" {EXT}>Top 10% · 100% Job Success</a></dd></div>
-            <div><dt>Location</dt><dd>Berlin from January 2027 · clients worldwide</dd></div>
-            <div><dt>Languages</dt><dd>English, Ukrainian</dd></div>
-          </dl>
-        </details>
-      </div>
-'''
+    h=relink(block('col-l'),rel)
+    return h.replace('<h1>Mariia Shutiak</h1>',f'<a href="{rel}" style="text-decoration:none;color:inherit"><h1>Mariia Shutiak</h1></a>')
+def right(rel,current=None):
+    h=relink(block('col-r'),rel)
+    return re.sub(r'<!--blog-card-->.*?<!--/blog-card-->',lambda m:card_list(rel,current),h,flags=re.S)
+def tabs(rel):
+    t=re.search(r'<div class="ctabs"[^>]*>.*?</div>',idx).group(0)
+    t=re.sub(r'<button(?: class="on")? data-t="(\w+)">',lambda m:f'<a class="on" href="{rel}blog/">' if m.group(1)=='bl' else f'<a href="{rel}#{HASH[m.group(1)]}">',t)
+    return t.replace('</button>','</a>')
+head_tpl=re.search(r'<link rel="preconnect".*?<link rel="stylesheet" href="site.css">',idx,re.S).group(0)
 
-def right(rel, more_posts_json='[]'):
-    revs=''.join(f'          <div class="rev"><span class="stars" aria-label="5 of 5 stars">★★★★★</span><q>{q}</q><small>{a}</small></div>\n' for q,a in REVIEWS)
-    return f'''      <div class="col-r">
-        <details class="panel as" open id="work"><summary><h2>Work with me</h2></summary>
-          <a class="as-row" href="{CALL}" {EXT}><b class="lk">Book a 30-min call</b><span>On Upwork · 30 or 60 minutes</span></a>
-          <a class="as-row" href="mailto:{MAIL}"><b class="lk">Email me</b><span>Tell me what is not working in your portal</span></a>
-          <a class="as-row" href="{rel}#hire"><b class="lk">Hourly or a fixed project</b><span>On Upwork or under a direct contract</span></a>
-        </details>
-        <details class="panel as" open id="more" data-more hidden><summary><h2>More posts</h2></summary>
-          <div id="more-list"></div>
-        </details>
-        <details class="panel as" open id="reviews"><summary><h2>Reviews</h2></summary>
-{revs}          <a class="lnk" href="{rel}#reviews" style="display:inline-block;text-decoration:none">All 6 reviews</a>
-        </details>
-      </div>
-'''
-
-def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, current=''):
-    js_more=''
-    if more_src:
-        js_more=f"""  fetch('{more_src}').then(r=>r.ok?r.json():[]).then(ps=>{{ps=(Array.isArray(ps)?ps:[]).filter(p=>p.slug!=='{current}').slice(0,3);if(!ps.length)return;const l=$('#more-list');ps.forEach(p=>{{const a=document.createElement('a');a.className='bl';a.href='{rel}blog/'+p.slug+'/';const b=document.createElement('b');b.textContent=p.title;const sp=document.createElement('span');sp.textContent=p.date+(p.read?' · '+p.read:'');a.append(b,sp);l.append(a)}});$$('[data-more]').forEach(e=>e.hidden=false)}}).catch(()=>{{}});\n"""
+def shell(rel,title,desc,canonical,ogtype,ld,center,current=None):
+    css=head_tpl.replace('href="site.css"',f'href="{rel}site.css"')
+    if MOCK: css+='\n<style>'+open(os.path.join(MOCK,'extra.css')).read()+'</style>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -76,26 +86,24 @@ def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, curren
 <meta property="og:type" content="{ogtype}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}mariia.png">
-<link rel="icon" href="{SITE}favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="{SITE}apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{rel}site.css">
+{css}
 </head>
 <body class="blog">
-<header class="top"><a class="logo" href="{rel}"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="{rel}blog/">Blog</a><a class="t" href="{rel}cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv>Export CV</a></header>
+<header class="top"><a class="logo" href="{rel}"><i>MS</i>Mariia Shutiak</a><span class="sp"></span><a class="t" href="{rel}blog/">Blog</a><a class="t" href="{rel}cv.pdf" download="Mariia_Shutiak_CV.pdf" data-cv hidden>Export CV</a></header>
 <div class="shell">
   <main class="main">
     <div class="rec">
 {left(rel)}
       <div class="col-c">
+        {tabs(rel)}
+        <div class="pane">
 {center}
+        </div>
       </div>
 
-{right(rel)}
+{right(rel,current)}
     </div>
     <div class="foot"><span>© 2026 Mariia Shutiak</span><span>Not affiliated with HubSpot, Inc.</span></div>
   </main>
@@ -104,48 +112,57 @@ def shell(rel, title, desc, canonical, ogtype, ld, center, more_src=None, curren
 <script>
 (()=>{{
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const MAIL='{MAIL}';
   if(matchMedia('(max-width:900px)').matches){{$$('.col-l details.key,.col-r details').forEach(d=>d.open=false)}}
   const cl=$('.col-l'),stick=()=>{{cl.style.top=Math.min(22,innerHeight-cl.offsetHeight-16)+'px'}};stick();addEventListener('resize',stick);if('ResizeObserver' in window)new ResizeObserver(stick).observe(cl);
-{js_more}}})();
+  fetch('{rel}cv.pdf',{{method:'HEAD'}}).then(r=>{{if(r.ok)$$('[data-cv]').forEach(e=>e.hidden=false)}}).catch(()=>{{}});
+  const ask=$('#ask');if(ask)ask.addEventListener('submit',e=>{{e.preventDefault();const q=$('#ask input').value.trim();location.href='mailto:'+MAIL+(q?'?subject='+encodeURIComponent(q):'')}});
+}})();
 </script>
 </body>
 </html>
 '''
 
-def esc(s): return s.replace('&','&amp;').replace('"','&quot;')
+def out(path,html):
+    full=os.path.join(MOCK or ROOT,path); os.makedirs(os.path.dirname(full),exist_ok=True); open(full,'w').write(html)
 
-posts=json.load(open(f'{ROOT}/blog/posts.json'))
+if MOCK:
+    home=idx.replace('href="site.css"',f'href="file://{ROOT}/site.css"').replace('</head>','<style>'+open(os.path.join(MOCK,'extra.css')).read()+'</style>\n</head>')
+    home=re.sub(r'(href|src)="(?!https?:|mailto:|#|//|file:)',rf'\1="file://{ROOT}/',home)
+    out('home.html',home); REL=f'file://{ROOT}/'
+else:
+    open(f'{ROOT}/index.html','w').write(idx); REL=None
+
 for p in posts:
-    body=open(f'{ROOT}/blog/_src/{p["slug"]}.html').read().strip('\n')
-    words=len(re.sub(r'<[^>]+>','',body).split()); p['read']=f'{max(1,round(words/200))} min read'
-    url=f'{SITE}blog/{p["slug"]}/'
+    rel=REL or '../../'; url=f'{SITE}blog/{p["slug"]}/'
     ld={"@context":"https://schema.org","@type":"BlogPosting","headline":p['title'],"description":p['summary'],"datePublished":p['iso'],"dateModified":p.get('modified',p['iso']),"inLanguage":"en","url":url,"mainEntityOfPage":url,"image":SITE+"mariia.png","author":{"@type":"Person","@id":SITE+"#mariia","name":"Mariia Shutiak","url":SITE},"publisher":{"@type":"Person","name":"Mariia Shutiak"}}
-    center=f'''        <article class="panel">
-          <div class="crumb2"><a href="../">← Blog</a><span>{p['date']} · {p['read']}</span></div>
-          <div class="art">
-            <h1>{p['title']}</h1>
-            <p class="lede">{p['summary']}</p>
-            <div class="body">
-{body}
+    center=f'''          <article class="post-page">
+            <div class="crumb2"><a href="{rel}blog/">← All posts</a><span>{meta(p)}</span></div>
+            <div class="art">
+              <h1>{p['title']}</h1>
+              <p class="lede">{p['summary']}</p>
+              <div class="body">
+{p['body']}
+              </div>
+              <div class="art-end"><p>Have the same problem in your portal? Tell me what is not working, and we will look at it on a 30-minute call.</p><a class="btn btn-primary" href="{CALL}" target="_blank" rel="noopener">Book a call</a></div>
             </div>
-            <div class="art-end"><p>Have the same problem in your portal? Tell me what is not working, and we will look at it on a 30-minute call.</p><a class="btn btn-primary" href="{CALL}">Book a call</a></div>
-          </div>
-        </article>'''
-    os.makedirs(f'{ROOT}/blog/{p["slug"]}',exist_ok=True)
-    open(f'{ROOT}/blog/{p["slug"]}/index.html','w').write(shell('../../',f'{p["title"]} — Mariia Shutiak',esc(p['summary']),url,'article',ld,center,'../posts.json',p['slug']))
-json.dump(posts,open(f'{ROOT}/blog/posts.json','w'),ensure_ascii=False,indent=1)
+          </article>'''
+    out(f'blog/{p["slug"]}/index.html',shell(rel,f'{p["title"]} — Mariia Shutiak',esc(p['summary']),url,'article',ld,center,p['slug']))
 
-cards=''.join(f'<a class="post" href="{p["slug"]}/"><h2>{p["title"]}</h2><p>{p["summary"]}</p><span>{p["date"]} · {p["read"]}</span></a>' for p in posts)
+rel=REL or '../'
 ld={"@context":"https://schema.org","@type":"Blog","name":"Mariia Shutiak — notes from HubSpot projects","url":SITE+"blog/","author":{"@type":"Person","@id":SITE+"#mariia","name":"Mariia Shutiak"},"blogPost":[{"@type":"BlogPosting","headline":p["title"],"url":SITE+"blog/"+p["slug"]+"/","datePublished":p["iso"],"description":p["summary"]} for p in posts]}
-center=f'''        <section class="panel">
-          <div class="crumb2"><a href="../">← Mariia Shutiak</a><span>Blog · {len(posts)} post{"s" if len(posts)!=1 else ""}</span></div>
-          <div class="bh"><h1>Notes from HubSpot projects</h1><p>What the platform does not do, what we built instead, and what I would do on day one.</p></div>
-          <div class="list">{cards}</div>
-        </section>'''
-open(f'{ROOT}/blog/index.html','w').write(shell('../','Blog — Mariia Shutiak, HubSpot consultant','Notes from HubSpot projects: what the platform does not do, what we built instead, and what I would do on day one.',SITE+'blog/','website',ld,center))
+center=f'''          <section class="post-page">
+            <div class="crumb2"><a href="{rel}">← Mariia Shutiak</a><span>Blog · {n} post{"s" if n!=1 else ""}</span></div>
+            <div class="bh"><h1>Notes from HubSpot projects</h1><p>{BLOG_LEDE}</p></div>
+            <div class="list">{cards(rel)}</div>
+          </section>'''
+out('blog/index.html',shell(rel,'Blog — Mariia Shutiak, HubSpot consultant','Notes from HubSpot projects: '+BLOG_LEDE[0].lower()+BLOG_LEDE[1:],SITE+'blog/','website',ld,center))
 
-# sitemap
-sm=f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{max(p["iso"] for p in posts)}</lastmod></url>\n  <url><loc>{SITE}blog/</loc><lastmod>{max(p["iso"] for p in posts)}</lastmod></url>\n'
-for p in posts: sm+=f'  <url><loc>{SITE}blog/{p["slug"]}/</loc><lastmod>{p.get("modified",p["iso"])}</lastmod></url>\n'
-open(f'{ROOT}/sitemap.xml','w').write(sm+'</urlset>\n')
-print('built',len(posts),'post(s)')
+if not MOCK:
+    for p in posts: p.pop('body',None)
+    json.dump(posts,open(f'{ROOT}/blog/posts.json','w'),ensure_ascii=False,indent=1)
+    last=max(p["iso"] for p in posts)
+    sm=f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{last}</lastmod></url>\n  <url><loc>{SITE}blog/</loc><lastmod>{last}</lastmod></url>\n'
+    for p in posts: sm+=f'  <url><loc>{SITE}blog/{p["slug"]}/</loc><lastmod>{p.get("modified",p["iso"])}</lastmod></url>\n'
+    open(f'{ROOT}/sitemap.xml','w').write(sm+'</urlset>\n')
+print('built',n,'post(s)',('→ '+MOCK) if MOCK else '')
