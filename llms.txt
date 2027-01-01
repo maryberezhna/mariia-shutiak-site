@@ -1,6 +1,6 @@
 # Mariia Shutiak — HubSpot consultant & developer
 
-> HubSpot consultant and developer since 2017. CRM setup, HubSpot CMS development, workflows and custom-code actions, API integrations, portal audits, WordPress and Salesforce migrations to HubSpot, Breeze AI. 15 portals across 9 countries. Berlin from January 2027, clients worldwide. English and Ukrainian.
+> HubSpot consultant and developer with 5+ years of hands-on HubSpot work. CRM setup, HubSpot CMS development, workflows and custom-code actions, API integrations, portal audits, WordPress and Salesforce migrations to HubSpot, Breeze AI. 15 portals across 9 countries. Berlin from January 2027, clients worldwide. English and Ukrainian.
 
 ## Services
 - CRM setup: data model, properties, lifecycle stages, deal pipelines and reporting.
